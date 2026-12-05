@@ -1,0 +1,300 @@
+{
+ "summary": {
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini",
+  "answers": 11,
+  "first_draft_pass": 11,
+  "final_pass": 11,
+  "empty_answers": 0,
+  "median_seconds": 10.1,
+  "p90_seconds": 20.7,
+  "max_seconds": 29.6,
+  "model_calls_per_answer_median": 2,
+  "prompt_tokens_per_answer_median": 3624,
+  "output_tokens_per_answer_median": 60,
+  "output_tokens_per_second": null,
+  "hardware": {
+   "model_runs_on": "Google's servers (Gemini API, free tier)"
+  },
+  "date": "2026-12-03",
+  "note": "Scored by the validator in understudy/agent.py (numbers must match tool results; inferred values must be called inferred). The validator does not judge whether the explanation is correct. engine_tick_ms: wall time of one 0.25 s tick, including the twin simulating that tick's raw sensor data (camera frames, audio), so the engine alone is faster.",
+  "cpu": "AMD Ryzen 5 6600H with Radeon Graphics",
+  "run": 1,
+  "change": "First Gemini run (free tier): gemini-3.5-flash-lite only, because gemini-3.8-flash returned HTTP 503 (high demand) on most calls that day."
+ },
+ "history": [],
+ "scenarios": [
+  {
+   "device": "pump-motor-twin",
+   "faults": "tacho dropout",
+   "questions": 4,
+   "engine_tick_ms_median": 30.89,
+   "engine_tick_ms_p95": 32.47,
+   "prompt_tokens_total": 16235,
+   "output_tokens_total": 278,
+   "prompt_tokens_per_answer_median": 4112.0,
+   "output_tokens_per_answer_median": 60.5,
+   "seconds_per_answer_median": 10.399999999999999,
+   "seconds_per_answer_max": 29.6
+  },
+  {
+   "device": "ar-glasses-twin",
+   "faults": "mics occlusion",
+   "questions": 4,
+   "engine_tick_ms_median": 72.95,
+   "engine_tick_ms_p95": 78.31,
+   "prompt_tokens_total": 13844,
+   "output_tokens_total": 315,
+   "prompt_tokens_per_answer_median": 3473.5,
+   "output_tokens_per_answer_median": 59.0,
+   "seconds_per_answer_median": 9.899999999999999,
+   "seconds_per_answer_max": 14.3
+  },
+  {
+   "device": "ar-glasses-twin",
+   "faults": "cam occlusion",
+   "questions": 3,
+   "engine_tick_ms_median": 44.98,
+   "engine_tick_ms_p95": 80.56,
+   "prompt_tokens_total": 10412,
+   "output_tokens_total": 176,
+   "prompt_tokens_per_answer_median": 3457,
+   "output_tokens_per_answer_median": 60,
+   "seconds_per_answer_median": 15.9,
+   "seconds_per_answer_max": 20.7
+  }
+ ],
+ "answers": [
+  {
+   "device": "pump-motor-twin",
+   "faults": "tacho dropout",
+   "question": "Which sensors are failing, and why?",
+   "answer": "The tachometer is currently failing because it has received no data for 13.2 seconds due to a disconnect fault. All other sensors remain healthy and are actively receiving data.",
+   "first_draft_ok": true,
+   "final_ok": true,
+   "retried": false,
+   "numbers_checked": 1,
+   "problems": [],
+   "tool_calls": [
+    "sensor_health"
+   ],
+   "seconds": 4.0,
+   "model_calls": 2,
+   "prompt_tokens": 3978,
+   "output_tokens": 46,
+   "model_seconds": 4.0,
+   "load_seconds": 0.0,
+   "generate_seconds": 3.97
+  },
+  {
+   "device": "pump-motor-twin",
+   "faults": "tacho dropout",
+   "question": "Is the shaft speed measured or inferred right now?",
+   "answer": "The shaft speed is AI_INFERRED at 1464 rpm with a 90% interval of 1463 to 1465 rpm. This value is estimated because the tachometer sensor has failed.",
+   "first_draft_ok": true,
+   "final_ok": true,
+   "retried": false,
+   "numbers_checked": 3,
+   "problems": [],
+   "tool_calls": [
+    "readings"
+   ],
+   "seconds": 16.2,
+   "model_calls": 2,
+   "prompt_tokens": 4254,
+   "output_tokens": 57,
+   "model_seconds": 16.2,
+   "load_seconds": 0.0,
+   "generate_seconds": 16.23
+  },
+  {
+   "device": "pump-motor-twin",
+   "faults": "tacho dropout",
+   "question": "What is the shaft speed?",
+   "answer": "The shaft speed is estimated to be 1464 rpm, with a 90% interval of 1463 to 1465 rpm. Because the tachometer sensor is failed, this value is AI inferred from the motor drive end accelerometer.",
+   "first_draft_ok": true,
+   "final_ok": true,
+   "retried": false,
+   "numbers_checked": 3,
+   "problems": [],
+   "tool_calls": [
+    "readings"
+   ],
+   "seconds": 4.6,
+   "model_calls": 2,
+   "prompt_tokens": 4246,
+   "output_tokens": 64,
+   "model_seconds": 4.6,
+   "load_seconds": 0.0,
+   "generate_seconds": 4.6
+  },
+  {
+   "device": "pump-motor-twin",
+   "faults": "tacho dropout",
+   "question": "What happened in the last minute?",
+   "answer": "The tachometer disconnected at t = 4.5 s and was marked as failed at t = 5.3 s due to a lack of data. Since then, the engine has been estimating the shaft speed using vibration data. At t = 17.5 s, the estimated shaft speed is 1464 rpm with a 90% interval of [1463, 1465] rpm. All other sensors remain healthy.",
+   "first_draft_ok": true,
+   "final_ok": true,
+   "retried": false,
+   "numbers_checked": 6,
+   "problems": [],
+   "tool_calls": [
+    "recent_events"
+   ],
+   "seconds": 29.6,
+   "model_calls": 2,
+   "prompt_tokens": 3757,
+   "output_tokens": 111,
+   "model_seconds": 29.6,
+   "load_seconds": 0.0,
+   "generate_seconds": 29.63
+  },
+  {
+   "device": "ar-glasses-twin",
+   "faults": "mics occlusion",
+   "question": "Is someone speaking, and how do you know?",
+   "answer": "Yes, speech activity is estimated at 0.52 with a 90% interval of [0.42, 0.54]. Because the microphone array has failed, this value is AI-inferred from other sensors and history rather than measured directly.",
+   "first_draft_ok": true,
+   "final_ok": true,
+   "retried": false,
+   "numbers_checked": 3,
+   "problems": [],
+   "tool_calls": [
+    "readings"
+   ],
+   "seconds": 10.1,
+   "model_calls": 2,
+   "prompt_tokens": 3624,
+   "output_tokens": 65,
+   "model_seconds": 10.1,
+   "load_seconds": 0.0,
+   "generate_seconds": 10.15
+  },
+  {
+   "device": "ar-glasses-twin",
+   "faults": "mics occlusion",
+   "question": "Which sensors can I trust right now?",
+   "answer": "You can trust the head camera and the IMU (gyro + accel) right now, as both sensors are healthy. The microphone array is currently failed and cannot be trusted because it is inconsistent with the other sensors.",
+   "first_draft_ok": true,
+   "final_ok": true,
+   "retried": false,
+   "numbers_checked": 0,
+   "problems": [],
+   "tool_calls": [
+    "sensor_health"
+   ],
+   "seconds": 5.5,
+   "model_calls": 2,
+   "prompt_tokens": 3273,
+   "output_tokens": 53,
+   "model_seconds": 5.5,
+   "load_seconds": 0.0,
+   "generate_seconds": 5.49
+  },
+  {
+   "device": "ar-glasses-twin",
+   "faults": "mics occlusion",
+   "question": "What is the sound level?",
+   "answer": "The sound level is estimated to be 59 dB SPL with a 90% interval of [57.8, 59.4] dB SPL, because the microphone array sensor has failed.",
+   "first_draft_ok": true,
+   "final_ok": true,
+   "retried": false,
+   "numbers_checked": 3,
+   "problems": [],
+   "tool_calls": [
+    "readings"
+   ],
+   "seconds": 9.7,
+   "model_calls": 2,
+   "prompt_tokens": 3616,
+   "output_tokens": 52,
+   "model_seconds": 9.7,
+   "load_seconds": 0.0,
+   "generate_seconds": 9.68
+  },
+  {
+   "device": "ar-glasses-twin",
+   "faults": "mics occlusion",
+   "question": "What happened in the last minute?",
+   "answer": "An occlusion fault was injected into the microphone array at $t = 4.5\\text{ s}$, causing it to fail at $t = 6.5\\text{ s}$ due to inconsistency with other sensors. Since that failure, speech activity and sound level have been AI inferred, with current values estimated at 0.52 (90% interval [0.42, 0.54]) and 59.2 dB SPL (90% interval [57.8, 59.4]), respectively. Meanwhile, the head camera and IMU sensors have remained healthy throughout the session.",
+   "first_draft_ok": true,
+   "final_ok": true,
+   "retried": false,
+   "numbers_checked": 8,
+   "problems": [],
+   "tool_calls": [
+    "recent_events"
+   ],
+   "seconds": 14.3,
+   "model_calls": 2,
+   "prompt_tokens": 3331,
+   "output_tokens": 145,
+   "model_seconds": 14.3,
+   "load_seconds": 0.0,
+   "generate_seconds": 14.31
+  },
+  {
+   "device": "ar-glasses-twin",
+   "faults": "cam occlusion",
+   "question": "Is the camera working?",
+   "answer": "No, the head camera is currently failed and marked as blocked because the lens is covered since session time 5.2 s.",
+   "first_draft_ok": true,
+   "final_ok": true,
+   "retried": false,
+   "numbers_checked": 1,
+   "problems": [],
+   "tool_calls": [
+    "sensor_health"
+   ],
+   "seconds": 15.9,
+   "model_calls": 2,
+   "prompt_tokens": 3276,
+   "output_tokens": 36,
+   "model_seconds": 15.9,
+   "load_seconds": 0.0,
+   "generate_seconds": 15.86
+  },
+  {
+   "device": "ar-glasses-twin",
+   "faults": "cam occlusion",
+   "question": "How fast is the view moving, and where does that number come from?",
+   "answer": "The view motion is estimated at -13.2 °/s with a 90% interval of [-15.5, -10.9] °/s because the head camera has failed. This value is inferred using physics from the healthy IMU gyro sensor, since the camera is blocked.",
+   "first_draft_ok": true,
+   "final_ok": true,
+   "retried": false,
+   "numbers_checked": 3,
+   "problems": [],
+   "tool_calls": [
+    "explain"
+   ],
+   "seconds": 8.0,
+   "model_calls": 2,
+   "prompt_tokens": 3457,
+   "output_tokens": 80,
+   "model_seconds": 8.0,
+   "load_seconds": 0.0,
+   "generate_seconds": 8.03
+  },
+  {
+   "device": "ar-glasses-twin",
+   "faults": "cam occlusion",
+   "question": "Is the partner in view?",
+   "answer": "The partner is estimated to be in view, with an inferred value of 1.0 and a 90% interval of [0.88, 1.0]. This estimate is used because the head camera is currently blocked and failed.",
+   "first_draft_ok": true,
+   "final_ok": true,
+   "retried": false,
+   "numbers_checked": 3,
+   "problems": [],
+   "tool_calls": [
+    "readings"
+   ],
+   "seconds": 20.7,
+   "model_calls": 2,
+   "prompt_tokens": 3679,
+   "output_tokens": 60,
+   "model_seconds": 20.7,
+   "load_seconds": 0.0,
+   "generate_seconds": 20.7
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+data/
+artifacts/*/bundle.pkl
+# the two twin models are shipped, so a fresh clone runs without a training wait (SKAB's stays local: GPL data)
+!artifacts/pump-motor-twin/bundle.pkl
+!artifacts/ar-glasses-twin/bundle.pkl
+node_modules/
+web/dist/mediapipe/
+*.log
+
+# per-phone calibration (made on each machine from its own phone)
+artifacts/phone-live/
+artifacts/webcam-live/
+.hypothesis/
+
+# uv fetched by run.ps1 when it is not installed
+.tools/

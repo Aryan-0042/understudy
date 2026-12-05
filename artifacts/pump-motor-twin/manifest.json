@@ -1,0 +1,256 @@
+{
+  "profile": "pump-motor-twin/1",
+  "created_unix": 1796234223,
+  "seed": 7,
+  "train_windows": 2754,
+  "calibration_windows": 898,
+  "simulated_minutes": 60.9,
+  "quantities": {
+    "shaft.rpm": {
+      "nmae_all_others": 0.003,
+      "n_train_rows": 13770,
+      "physics_rules": [
+        "rpm_from_vibration_1x",
+        "rpm_from_vibration_1x_pump",
+        "rpm_from_current_sideband",
+        "rpm_stopped"
+      ],
+      "strata": {
+        "history|0-2s": 2690,
+        "history|10-60s": 2589,
+        "history|2-10s": 2680,
+        "ml|miss0|0-2s": 120,
+        "ml|miss0|10-60s": 115,
+        "ml|miss0|2-10s": 120,
+        "ml|miss0|none": 517,
+        "ml|miss1|0-2s": 419,
+        "ml|miss1|10-60s": 383,
+        "ml|miss1|2-10s": 389,
+        "ml|miss1|none": 1717,
+        "ml|miss2+|0-2s": 1194,
+        "ml|miss2+|10-60s": 1051,
+        "ml|miss2+|2-10s": 1153,
+        "ml|miss2+|none": 4950,
+        "physics|rpm_from_current_sideband": 835,
+        "physics|rpm_from_vibration_1x": 837,
+        "physics|rpm_from_vibration_1x_pump": 837,
+        "physics|rpm_stopped": 61
+      }
+    },
+    "vib.vel_rms": {
+      "nmae_all_others": 0.018,
+      "n_train_rows": 13770,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 2690,
+        "history|10-60s": 2589,
+        "history|2-10s": 2680,
+        "ml|miss0|0-2s": 114,
+        "ml|miss0|10-60s": 114,
+        "ml|miss0|2-10s": 108,
+        "ml|miss0|none": 485,
+        "ml|miss1|0-2s": 402,
+        "ml|miss1|10-60s": 395,
+        "ml|miss1|2-10s": 394,
+        "ml|miss1|none": 1717,
+        "ml|miss2+|0-2s": 1193,
+        "ml|miss2+|10-60s": 1134,
+        "ml|miss2+|2-10s": 1120,
+        "ml|miss2+|none": 4982
+      }
+    },
+    "vib.env_bpfo": {
+      "nmae_all_others": 0.007,
+      "n_train_rows": 13770,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 2690,
+        "history|10-60s": 2589,
+        "history|2-10s": 2680,
+        "ml|miss0|0-2s": 137,
+        "ml|miss0|10-60s": 115,
+        "ml|miss0|2-10s": 135,
+        "ml|miss0|none": 557,
+        "ml|miss1|0-2s": 378,
+        "ml|miss1|10-60s": 417,
+        "ml|miss1|2-10s": 410,
+        "ml|miss1|none": 1717,
+        "ml|miss2+|0-2s": 1129,
+        "ml|miss2+|10-60s": 1115,
+        "ml|miss2+|2-10s": 1145,
+        "ml|miss2+|none": 4910
+      }
+    },
+    "pump.vel_rms": {
+      "nmae_all_others": 0.028,
+      "n_train_rows": 13770,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 2690,
+        "history|10-60s": 2589,
+        "history|2-10s": 2680,
+        "ml|miss0|0-2s": 131,
+        "ml|miss0|10-60s": 110,
+        "ml|miss0|2-10s": 132,
+        "ml|miss0|none": 527,
+        "ml|miss1|0-2s": 404,
+        "ml|miss1|10-60s": 398,
+        "ml|miss1|2-10s": 418,
+        "ml|miss1|none": 1757,
+        "ml|miss2+|0-2s": 1173,
+        "ml|miss2+|10-60s": 1094,
+        "ml|miss2+|2-10s": 1157,
+        "ml|miss2+|none": 4900
+      }
+    },
+    "sound.level": {
+      "nmae_all_others": 0.024,
+      "n_train_rows": 13770,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 2690,
+        "history|10-60s": 2589,
+        "history|2-10s": 2680,
+        "ml|miss0|0-2s": 134,
+        "ml|miss0|10-60s": 129,
+        "ml|miss0|2-10s": 113,
+        "ml|miss0|none": 552,
+        "ml|miss1|0-2s": 412,
+        "ml|miss1|10-60s": 371,
+        "ml|miss1|2-10s": 423,
+        "ml|miss1|none": 1749,
+        "ml|miss2+|0-2s": 1196,
+        "ml|miss2+|10-60s": 1066,
+        "ml|miss2+|2-10s": 1139,
+        "ml|miss2+|none": 4883
+      }
+    },
+    "motor.current": {
+      "nmae_all_others": 0.021,
+      "n_train_rows": 13770,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 2690,
+        "history|10-60s": 2589,
+        "history|2-10s": 2680,
+        "ml|miss0|0-2s": 121,
+        "ml|miss0|10-60s": 131,
+        "ml|miss0|2-10s": 122,
+        "ml|miss0|none": 534,
+        "ml|miss1|0-2s": 408,
+        "ml|miss1|10-60s": 422,
+        "ml|miss1|2-10s": 373,
+        "ml|miss1|none": 1781,
+        "ml|miss2+|0-2s": 1083,
+        "ml|miss2+|10-60s": 1133,
+        "ml|miss2+|2-10s": 1143,
+        "ml|miss2+|none": 4869
+      }
+    },
+    "bearing.temp": {
+      "nmae_all_others": 0.044,
+      "n_train_rows": 13770,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 2690,
+        "history|10-60s": 2589,
+        "history|2-10s": 2680,
+        "ml|miss0|0-2s": 105,
+        "ml|miss0|10-60s": 121,
+        "ml|miss0|2-10s": 120,
+        "ml|miss0|none": 491,
+        "ml|miss1|0-2s": 401,
+        "ml|miss1|10-60s": 392,
+        "ml|miss1|2-10s": 439,
+        "ml|miss1|none": 1746,
+        "ml|miss2+|0-2s": 1132,
+        "ml|miss2+|10-60s": 1106,
+        "ml|miss2+|2-10s": 1151,
+        "ml|miss2+|none": 4947
+      }
+    },
+    "hotspot.temp": {
+      "nmae_all_others": 0.098,
+      "n_train_rows": 13770,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 2690,
+        "history|10-60s": 2589,
+        "history|2-10s": 2680,
+        "ml|miss0|0-2s": 128,
+        "ml|miss0|10-60s": 128,
+        "ml|miss0|2-10s": 132,
+        "ml|miss0|none": 557,
+        "ml|miss1|0-2s": 432,
+        "ml|miss1|10-60s": 404,
+        "ml|miss1|2-10s": 437,
+        "ml|miss1|none": 1789,
+        "ml|miss2+|0-2s": 1154,
+        "ml|miss2+|10-60s": 1056,
+        "ml|miss2+|2-10s": 1159,
+        "ml|miss2+|none": 4838
+      }
+    }
+  },
+  "state_accuracy_all_sensors": 0.983,
+  "lac": {
+    "miss0": 0.0012545785727174907,
+    "miss1": 0.0016694160864616503,
+    "miss2+": 0.3025366473516591
+  },
+  "health": {
+    "tacho": {
+      "cusum_k": 1.0,
+      "cusum_h": 6.0,
+      "checks": [
+        "shaft.rpm"
+      ]
+    },
+    "acc_de": {
+      "cusum_k": 1.58,
+      "cusum_h": 38.55,
+      "checks": [
+        "vib.vel_rms",
+        "vib.env_bpfo"
+      ]
+    },
+    "acc_pump": {
+      "cusum_k": 1.03,
+      "cusum_h": 22.26,
+      "checks": [
+        "pump.vel_rms"
+      ]
+    },
+    "mic": {
+      "cusum_k": 1.9,
+      "cusum_h": 19.84,
+      "checks": [
+        "sound.level"
+      ]
+    },
+    "current": {
+      "cusum_k": 1.42,
+      "cusum_h": 69.87,
+      "checks": [
+        "motor.current"
+      ]
+    },
+    "rtd": {
+      "cusum_k": 1.97,
+      "cusum_h": 55.33,
+      "checks": [
+        "bearing.temp"
+      ]
+    },
+    "thermal": {
+      "cusum_k": 1.92,
+      "cusum_h": 101.45,
+      "checks": [
+        "hotspot.temp"
+      ]
+    }
+  },
+  "train_seconds": 120.5,
+  "note": "Twin data is SIMULATED (datasheet-grounded). Metrics here are held-out simulation metrics.",
+  "sha256": "ca20c44e01648d733cd4e870dd5b6c980de9506790cdd5abe0f462c963ea6a5a"
+}

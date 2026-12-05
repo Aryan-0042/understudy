@@ -1,0 +1,53 @@
+id: glasses-gyro-drift
+title: "Glasses: the gyro starts to drift"
+device: ar-glasses-twin
+summary: >
+  The IMU's gyro develops a growing bias: it reports the head turning when it is not. The camera disagrees, and with
+  only those two the engine cannot tell which one is wrong, so it says so. Then the partner's voice settles it: its
+  direction at the microphones moves the way the camera says the head moves.
+capabilities: [1, 2, 3, 6]
+seed: 23
+machine: [{duration: 600, state: CONVERSATION, intensity: 0.6}]
+chapters:
+  - at: 0
+    title: Gyro and camera agree
+    text: The gyro's turn rate and the camera's view motion tell the same story.
+    focus: head.turn_rate
+    view: console
+    expect: {provenance: {head.turn_rate: OBSERVED}, state: {imu: HEALTHY, cam: HEALTHY}}
+  - at: 8
+    title: Bias drift begins
+    text: >
+      The gyro's zero point starts creeping. On its own each reading is a believable small head turn.
+    do: [{inject: {sensor: imu, kind: drift, severity: 3.0}}]
+    focus: head.turn_rate
+    view: engine
+  - at: 20
+    title: "Two witnesses, no verdict"
+    text: >
+      The gyro says the head is turning; the camera says the view is steady. A rigid head cannot do both, but with
+      two witnesses either could be the liar. Both are marked DEGRADED and AMBIGUOUS while the engine gathers evidence.
+    focus: head.turn_rate
+    view: console
+    expect: {state: {imu: DEGRADED, cam: DEGRADED}, reason: {imu: AMBIGUOUS, cam: AMBIGUOUS}}
+  - at: 28
+    title: The voice breaks the tie
+    text: >
+      Whenever the partner speaks, their direction at the microphones shifts the way the camera says the head moves,
+      not the way the gyro says. Once that evidence adds up, the gyro is failed and turn rate comes from optical flow.
+    focus: head.turn_rate
+    view: engine
+    expect: {state: {imu: FAILED, cam: HEALTHY}, provenance: {head.turn_rate: AI_INFERRED},
+             method: {head.turn_rate: "physics:yaw_rate_from_optical_flow"}}
+  - at: 44
+    title: Recalibrated
+    text: The gyro bias is reset; it must agree with the camera on probation before it is trusted.
+    do: [{clear: imu}]
+    focus: head.turn_rate
+    view: console
+  - at: 56
+    title: Back in agreement
+    text: Turn rate is Observed from the gyro again.
+    focus: head.turn_rate
+    view: console
+    expect: {state: {imu: HEALTHY}, readmitted: [imu]}

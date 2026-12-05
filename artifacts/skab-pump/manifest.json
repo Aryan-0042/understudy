@@ -1,0 +1,340 @@
+{
+  "profile": "skab-pump/1",
+  "created_unix": 1796226616,
+  "seed": 7,
+  "train_windows": 30926,
+  "calibration_windows": 8621,
+  "simulated_minutes": 659.1,
+  "quantities": {
+    "vib1.rms": {
+      "nmae_all_others": 0.202,
+      "n_train_rows": 91476,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 25835,
+        "history|10-60s": 25128,
+        "history|2-10s": 25765,
+        "ml|miss0|0-2s": 487,
+        "ml|miss0|10-60s": 479,
+        "ml|miss0|2-10s": 500,
+        "ml|miss0|none": 2067,
+        "ml|miss1|0-2s": 1818,
+        "ml|miss1|10-60s": 1825,
+        "ml|miss1|2-10s": 1785,
+        "ml|miss1|none": 7941,
+        "ml|miss2+|0-2s": 7754,
+        "ml|miss2+|10-60s": 7606,
+        "ml|miss2+|2-10s": 7658,
+        "ml|miss2+|none": 33097
+      }
+    },
+    "vib2.rms": {
+      "nmae_all_others": 0.096,
+      "n_train_rows": 91476,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 25835,
+        "history|10-60s": 25128,
+        "history|2-10s": 25765,
+        "ml|miss0|0-2s": 486,
+        "ml|miss0|10-60s": 501,
+        "ml|miss0|2-10s": 486,
+        "ml|miss0|none": 2106,
+        "ml|miss1|0-2s": 1907,
+        "ml|miss1|10-60s": 1826,
+        "ml|miss1|2-10s": 1858,
+        "ml|miss1|none": 7984,
+        "ml|miss2+|0-2s": 7737,
+        "ml|miss2+|10-60s": 7631,
+        "ml|miss2+|2-10s": 7584,
+        "ml|miss2+|none": 33015
+      }
+    },
+    "motor.current": {
+      "nmae_all_others": 0.468,
+      "n_train_rows": 91476,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 25835,
+        "history|10-60s": 25128,
+        "history|2-10s": 25765,
+        "ml|miss0|0-2s": 521,
+        "ml|miss0|10-60s": 468,
+        "ml|miss0|2-10s": 466,
+        "ml|miss0|none": 2079,
+        "ml|miss1|0-2s": 1823,
+        "ml|miss1|10-60s": 1864,
+        "ml|miss1|2-10s": 1891,
+        "ml|miss1|none": 7977,
+        "ml|miss2+|0-2s": 7775,
+        "ml|miss2+|10-60s": 7563,
+        "ml|miss2+|2-10s": 7728,
+        "ml|miss2+|none": 33049
+      }
+    },
+    "loop.pressure": {
+      "nmae_all_others": 0.734,
+      "n_train_rows": 91476,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 25835,
+        "history|10-60s": 25128,
+        "history|2-10s": 25765,
+        "ml|miss0|0-2s": 467,
+        "ml|miss0|10-60s": 473,
+        "ml|miss0|2-10s": 472,
+        "ml|miss0|none": 2044,
+        "ml|miss1|0-2s": 1864,
+        "ml|miss1|10-60s": 1878,
+        "ml|miss1|2-10s": 1915,
+        "ml|miss1|none": 8032,
+        "ml|miss2+|0-2s": 7744,
+        "ml|miss2+|10-60s": 7665,
+        "ml|miss2+|2-10s": 7668,
+        "ml|miss2+|none": 33029
+      }
+    },
+    "motor.temp": {
+      "nmae_all_others": 0.321,
+      "n_train_rows": 91476,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 25835,
+        "history|10-60s": 25128,
+        "history|2-10s": 25765,
+        "ml|miss0|0-2s": 516,
+        "ml|miss0|10-60s": 489,
+        "ml|miss0|2-10s": 476,
+        "ml|miss0|none": 2101,
+        "ml|miss1|0-2s": 1869,
+        "ml|miss1|10-60s": 1878,
+        "ml|miss1|2-10s": 1835,
+        "ml|miss1|none": 7958,
+        "ml|miss2+|0-2s": 7675,
+        "ml|miss2+|10-60s": 7597,
+        "ml|miss2+|2-10s": 7758,
+        "ml|miss2+|none": 33046
+      }
+    },
+    "fluid.temp": {
+      "nmae_all_others": 0.209,
+      "n_train_rows": 91476,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 25835,
+        "history|10-60s": 25128,
+        "history|2-10s": 25765,
+        "ml|miss0|0-2s": 480,
+        "ml|miss0|10-60s": 504,
+        "ml|miss0|2-10s": 522,
+        "ml|miss0|none": 2186,
+        "ml|miss1|0-2s": 1918,
+        "ml|miss1|10-60s": 1808,
+        "ml|miss1|2-10s": 1898,
+        "ml|miss1|none": 8134,
+        "ml|miss2+|0-2s": 7648,
+        "ml|miss2+|10-60s": 7504,
+        "ml|miss2+|2-10s": 7601,
+        "ml|miss2+|none": 32785
+      }
+    },
+    "motor.voltage": {
+      "nmae_all_others": 0.708,
+      "n_train_rows": 91476,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 25835,
+        "history|10-60s": 25128,
+        "history|2-10s": 25765,
+        "ml|miss0|0-2s": 482,
+        "ml|miss0|10-60s": 462,
+        "ml|miss0|2-10s": 491,
+        "ml|miss0|none": 2108,
+        "ml|miss1|0-2s": 1827,
+        "ml|miss1|10-60s": 1845,
+        "ml|miss1|2-10s": 1827,
+        "ml|miss1|none": 7919,
+        "ml|miss2+|0-2s": 7683,
+        "ml|miss2+|10-60s": 7509,
+        "ml|miss2+|2-10s": 7826,
+        "ml|miss2+|none": 33078
+      }
+    },
+    "loop.flow": {
+      "nmae_all_others": 0.091,
+      "n_train_rows": 91476,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 25835,
+        "history|10-60s": 25128,
+        "history|2-10s": 25765,
+        "ml|miss0|0-2s": 506,
+        "ml|miss0|10-60s": 540,
+        "ml|miss0|2-10s": 513,
+        "ml|miss0|none": 2209,
+        "ml|miss1|0-2s": 1770,
+        "ml|miss1|10-60s": 1838,
+        "ml|miss1|2-10s": 1811,
+        "ml|miss1|none": 7869,
+        "ml|miss2+|0-2s": 7824,
+        "ml|miss2+|10-60s": 7547,
+        "ml|miss2+|2-10s": 7634,
+        "ml|miss2+|none": 33027
+      }
+    }
+  },
+  "state_accuracy_all_sensors": 0.791,
+  "lac": {
+    "miss0": 0.9502692582647913,
+    "miss1": 0.9480120179680371,
+    "miss2+": 0.9227416217717774
+  },
+  "health": {
+    "acc1": {
+      "cusum_k": 2.73,
+      "cusum_h": 139.97,
+      "checks": [
+        "vib1.rms"
+      ]
+    },
+    "acc2": {
+      "cusum_k": 1.0,
+      "cusum_h": 6.0,
+      "checks": []
+    },
+    "current": {
+      "cusum_k": 2.92,
+      "cusum_h": 10.56,
+      "checks": [
+        "motor.current"
+      ]
+    },
+    "pressure": {
+      "cusum_k": 1.79,
+      "cusum_h": 11.23,
+      "checks": [
+        "loop.pressure"
+      ]
+    },
+    "temp": {
+      "cusum_k": 2.43,
+      "cusum_h": 25.45,
+      "checks": [
+        "motor.temp"
+      ]
+    },
+    "thermo": {
+      "cusum_k": 1.9,
+      "cusum_h": 81.42,
+      "checks": [
+        "fluid.temp"
+      ]
+    },
+    "voltage": {
+      "cusum_k": 2.08,
+      "cusum_h": 7.07,
+      "checks": [
+        "motor.voltage"
+      ]
+    },
+    "flow": {
+      "cusum_k": 1.0,
+      "cusum_h": 6.0,
+      "checks": [
+        "loop.flow"
+      ]
+    }
+  },
+  "train_seconds": 63.7,
+  "note": "REAL DATA (SKAB). Metrics in readiness.json are on held-out recordings.",
+  "data_minutes": 659.1,
+  "split": {
+    "train": [
+      "anomaly-free/anomaly-free",
+      "valve1/0",
+      "valve1/1",
+      "valve1/2",
+      "valve1/3",
+      "valve1/4",
+      "valve1/5",
+      "valve1/6",
+      "valve1/7",
+      "valve1/8",
+      "valve1/9",
+      "other/1",
+      "other/2",
+      "other/3",
+      "other/4",
+      "other/5",
+      "other/6",
+      "other/7",
+      "other/8"
+    ],
+    "cal": [
+      "valve1/10",
+      "valve1/11",
+      "valve1/12",
+      "other/9",
+      "other/10",
+      "other/11",
+      "valve2/0"
+    ],
+    "test": [
+      "valve1/13",
+      "valve1/14",
+      "valve1/15",
+      "valve2/1",
+      "valve2/2",
+      "valve2/3",
+      "other/12",
+      "other/13",
+      "other/14"
+    ]
+  },
+  "health_calibration": {
+    "method": "engine run over calibration recordings, no faults; h = 1.5 x max CUSUM (test never used)",
+    "sensors": {
+      "acc1": {
+        "h_row_based": 139.97,
+        "engine_max_cusum": 1.13,
+        "h": 139.97
+      },
+      "acc2": {
+        "h_row_based": 6.0,
+        "engine_max_cusum": 0.0,
+        "h": 6.0
+      },
+      "current": {
+        "h_row_based": 10.56,
+        "engine_max_cusum": 3.62,
+        "h": 10.56
+      },
+      "pressure": {
+        "h_row_based": 11.23,
+        "engine_max_cusum": 8.03,
+        "h": 12.04
+      },
+      "temp": {
+        "h_row_based": 25.45,
+        "engine_max_cusum": 5.57,
+        "h": 25.45
+      },
+      "thermo": {
+        "h_row_based": 81.42,
+        "engine_max_cusum": 63.42,
+        "h": 95.13
+      },
+      "voltage": {
+        "h_row_based": 7.07,
+        "engine_max_cusum": 3.2,
+        "h": 7.07
+      },
+      "flow": {
+        "h_row_based": 6.0,
+        "engine_max_cusum": 2.76,
+        "h": 6.0
+      }
+    }
+  },
+  "sha256": "8a3d745f2519ef052388243b5eb9dfa4242cdc5a2c90df6a6cedb1d17a090927"
+}

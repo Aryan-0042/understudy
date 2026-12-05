@@ -1,0 +1,50 @@
+[project]
+name = "understudy"
+version = "0.1.0"
+description = "Universal missing-sensor engine: detects failed sensors, infers what is missing with calibrated uncertainty, and never presents a guess as a fact."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "lightgbm>=4.3",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "orjson>=3.9",
+  "scikit-learn>=1.4",   # needed by lightgbm.LGBMRegressor, which training uses
+  "cryptography>=42",    # self-signed https certificate for phone pairing (scripts/serve_live.py)
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "hypothesis>=6.100",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "httpx>=0.29.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["understudy", "server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "UP042"]  # UP042: str+Enum kept on purpose (StrEnum changes str())
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E702"]
+"scripts/*" = ["E702"]

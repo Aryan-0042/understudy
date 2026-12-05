@@ -1,0 +1,101 @@
+# Device profile: the only thing that changes between devices.
+# Shape follows the W3C WoT Thing Description idea (properties + metadata), simplified.
+profile: pump-motor-twin/1
+device:
+  kind: industrial-machine
+  label: Pump + 4-pole motor
+  provenance: SIMULATED
+  note: Datasheet-grounded twin; not validated against a physical machine.
+tick_hz: 4
+
+sensors:
+  - id: tacho
+    label: Tachometer
+    modality: pulse
+    window_s: 2.0
+    timeout_s: 0.75
+    spec: "1 pulse per revolution"
+  - id: acc_de
+    label: Accelerometer · motor drive end
+    modality: vibration
+    rate_hz: 25600
+    window_s: 2.0
+    timeout_s: 0.75
+    config: {range: 50.0, search_1x_hz: [10, 40], envelope_band_hz: [2000, 4500], bpfo_ratio: 3.5847}
+    spec: "PCB 603C01-class: 100 mV/g, 0.5–10 kHz, ±50 g"
+  - id: acc_pump
+    label: Accelerometer · pump
+    modality: vibration
+    rate_hz: 25600
+    window_s: 2.0
+    timeout_s: 0.75
+    config: {range: 50.0, search_1x_hz: [10, 40], envelope_band_hz: [2000, 4500], bpfo_ratio: 3.5847}
+    spec: "PCB 603C01-class: 100 mV/g, 0.5–10 kHz, ±50 g"
+  - id: mic
+    label: Microphone · near field
+    modality: audio
+    rate_hz: 16000
+    window_s: 1.0
+    timeout_s: 0.75
+    config: {pa_full_scale: 20.0}
+    spec: "ICS-43434-class: −26 dBFS @ 94 dB SPL, SNR 65 dBA, AOP 120 dB SPL"
+  - id: current
+    label: Current clamp · phase A
+    modality: current
+    rate_hz: 5000
+    window_s: 2.0
+    timeout_s: 0.75
+    config: {line_hz: 50.0, range: 200.0}
+    spec: "CT clamp on 50 Hz mains"
+  - id: rtd
+    label: Bearing RTD
+    modality: scalar
+    window_s: 3.0
+    timeout_s: 2.5
+    spec: "PT100, ±0.1 °C"
+  - id: thermal
+    label: Thermal camera
+    modality: thermal_image
+    window_s: 1.0
+    timeout_s: 1.0
+    spec: "FLIR Lepton 3.5-class: 160×120 @ 8.7 Hz, <50 mK"
+
+# Each quantity is owned by exactly one sensor. When that sensor fails, the
+# quantity is AI-inferred from the others (and labelled so).
+quantities:
+  - {id: shaft.rpm,     owner: tacho,    feature: rpm,      unit: rpm,     label: Shaft speed}
+  - {id: vib.vel_rms,   owner: acc_de,   feature: vel_rms,  unit: mm/s,    label: Vibration (motor DE)}
+  - {id: vib.env_bpfo,  owner: acc_de,   feature: env_bpfo, unit: g,       label: Bearing-defect envelope}
+  - {id: pump.vel_rms,  owner: acc_pump, feature: vel_rms,  unit: mm/s,    label: Vibration (pump)}
+  - {id: sound.level,   owner: mic,      feature: level_db, unit: dB SPL,  label: Sound level}
+  - {id: motor.current, owner: current,  feature: rms,      unit: A,       label: Motor current}
+  - {id: bearing.temp,  owner: rtd,      feature: mean,     unit: °C,      label: Bearing temperature}
+  - {id: hotspot.temp,  owner: thermal,  feature: hotspot,  unit: °C,      label: Hotspot temperature}
+
+# Physics first: rules that hold exactly, tried before any learned model.
+physics:
+  - {quantity: shaft.rpm, rule: rpm_from_vibration_1x, needs: [acc_de]}
+  - {quantity: shaft.rpm, rule: rpm_from_vibration_1x_pump, needs: [acc_pump]}
+  - {quantity: shaft.rpm, rule: rpm_from_current_sideband, needs: [current]}
+  - {quantity: shaft.rpm, rule: rpm_stopped, needs: [current]}
+
+# Quoted on purpose: YAML 1.1 reads a bare OFF as boolean false.
+states: ["OFF", "NORMAL", "IMBALANCE", "MISALIGNMENT", "BEARING_OUTER_RACE", "OVERLOAD"]
+
+faults:
+  tacho: [dropout, intermittent]
+  acc_de: [dropout, loose_mount, stuck, noise, saturation]
+  acc_pump: [dropout, loose_mount, noise]
+  mic: [dropout, noise, saturation]
+  current: [dropout, gain_drift]
+  rtd: [dropout, stuck, drift]
+  thermal: [dropout, occlusion, stuck]
+
+ui:
+  template: machine
+
+# A machine fault (bearing defect, imbalance, ...) changes how the sensors relate to each other; that is not a sensor
+# fault. While the condition model is >= 90% sure the machine is in neither of these states, cross-sensor checks pause;
+# no-data, stuck, saturation and blocked checks keep running. (Same mechanism as SKAB; added after benchmark run 1.)
+engine:
+  crosscheck_normal_states: ["OFF", "NORMAL"]

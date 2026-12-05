@@ -1,0 +1,206 @@
+{
+  "profile": "ar-glasses-twin/1",
+  "created_unix": 1796234237,
+  "seed": 7,
+  "train_windows": 1392,
+  "calibration_windows": 434,
+  "simulated_minutes": 30.4,
+  "quantities": {
+    "head.turn_rate": {
+      "nmae_all_others": 0.063,
+      "n_train_rows": 6960,
+      "physics_rules": [
+        "yaw_rate_from_optical_flow"
+      ],
+      "strata": {
+        "history|0-2s": 1298,
+        "history|10-60s": 1197,
+        "history|2-10s": 1288,
+        "ml|miss0|0-2s": 342,
+        "ml|miss0|10-60s": 330,
+        "ml|miss0|2-10s": 310,
+        "ml|miss0|none": 1478,
+        "ml|miss1|0-2s": 352,
+        "ml|miss1|10-60s": 358,
+        "ml|miss1|2-10s": 363,
+        "ml|miss1|none": 1577,
+        "ml|miss2+|0-2s": 94,
+        "ml|miss2+|10-60s": 93,
+        "ml|miss2+|2-10s": 89,
+        "ml|miss2+|none": 417,
+        "physics|yaw_rate_from_optical_flow": 434
+      }
+    },
+    "gait.cadence": {
+      "nmae_all_others": 0.047,
+      "n_train_rows": 6960,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 1298,
+        "history|10-60s": 1197,
+        "history|2-10s": 1288,
+        "ml|miss0|0-2s": 331,
+        "ml|miss0|10-60s": 344,
+        "ml|miss0|2-10s": 354,
+        "ml|miss0|none": 1497,
+        "ml|miss1|0-2s": 375,
+        "ml|miss1|10-60s": 322,
+        "ml|miss1|2-10s": 367,
+        "ml|miss1|none": 1556,
+        "ml|miss2+|0-2s": 91,
+        "ml|miss2+|10-60s": 93,
+        "ml|miss2+|2-10s": 94,
+        "ml|miss2+|none": 419
+      }
+    },
+    "view.motion": {
+      "nmae_all_others": 0.056,
+      "n_train_rows": 6960,
+      "physics_rules": [
+        "optical_flow_from_gyro"
+      ],
+      "strata": {
+        "history|0-2s": 1298,
+        "history|10-60s": 1197,
+        "history|2-10s": 1288,
+        "ml|miss0|0-2s": 333,
+        "ml|miss0|10-60s": 342,
+        "ml|miss0|2-10s": 352,
+        "ml|miss0|none": 1493,
+        "ml|miss1|0-2s": 375,
+        "ml|miss1|10-60s": 340,
+        "ml|miss1|2-10s": 346,
+        "ml|miss1|none": 1558,
+        "ml|miss2+|0-2s": 92,
+        "ml|miss2+|10-60s": 86,
+        "ml|miss2+|2-10s": 101,
+        "ml|miss2+|none": 421,
+        "physics|optical_flow_from_gyro": 434
+      }
+    },
+    "partner.visible": {
+      "nmae_all_others": 0.266,
+      "n_train_rows": 6960,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 1298,
+        "history|10-60s": 1197,
+        "history|2-10s": 1288,
+        "ml|miss0|0-2s": 341,
+        "ml|miss0|10-60s": 308,
+        "ml|miss0|2-10s": 325,
+        "ml|miss0|none": 1465,
+        "ml|miss1|0-2s": 339,
+        "ml|miss1|10-60s": 337,
+        "ml|miss1|2-10s": 359,
+        "ml|miss1|none": 1587,
+        "ml|miss2+|0-2s": 83,
+        "ml|miss2+|10-60s": 81,
+        "ml|miss2+|2-10s": 124,
+        "ml|miss2+|none": 420
+      }
+    },
+    "scene.light": {
+      "nmae_all_others": 0.565,
+      "n_train_rows": 6960,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 1298,
+        "history|10-60s": 1197,
+        "history|2-10s": 1288,
+        "ml|miss0|0-2s": 350,
+        "ml|miss0|10-60s": 341,
+        "ml|miss0|2-10s": 351,
+        "ml|miss0|none": 1490,
+        "ml|miss1|0-2s": 386,
+        "ml|miss1|10-60s": 340,
+        "ml|miss1|2-10s": 338,
+        "ml|miss1|none": 1570,
+        "ml|miss2+|0-2s": 94,
+        "ml|miss2+|10-60s": 96,
+        "ml|miss2+|2-10s": 96,
+        "ml|miss2+|none": 412
+      }
+    },
+    "speech.activity": {
+      "nmae_all_others": 0.218,
+      "n_train_rows": 6960,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 1298,
+        "history|10-60s": 1197,
+        "history|2-10s": 1288,
+        "ml|miss0|0-2s": 360,
+        "ml|miss0|10-60s": 324,
+        "ml|miss0|2-10s": 362,
+        "ml|miss0|none": 1517,
+        "ml|miss1|0-2s": 346,
+        "ml|miss1|10-60s": 350,
+        "ml|miss1|2-10s": 351,
+        "ml|miss1|none": 1543,
+        "ml|miss2+|0-2s": 90,
+        "ml|miss2+|10-60s": 96,
+        "ml|miss2+|2-10s": 103,
+        "ml|miss2+|none": 412
+      }
+    },
+    "sound.level": {
+      "nmae_all_others": 0.115,
+      "n_train_rows": 6960,
+      "physics_rules": [],
+      "strata": {
+        "history|0-2s": 1298,
+        "history|10-60s": 1197,
+        "history|2-10s": 1288,
+        "ml|miss0|0-2s": 339,
+        "ml|miss0|10-60s": 331,
+        "ml|miss0|2-10s": 325,
+        "ml|miss0|none": 1451,
+        "ml|miss1|0-2s": 379,
+        "ml|miss1|10-60s": 325,
+        "ml|miss1|2-10s": 383,
+        "ml|miss1|none": 1575,
+        "ml|miss2+|0-2s": 105,
+        "ml|miss2+|10-60s": 97,
+        "ml|miss2+|2-10s": 89,
+        "ml|miss2+|none": 446
+      }
+    }
+  },
+  "state_accuracy_all_sensors": 0.976,
+  "lac": {
+    "miss0": 0.00724642787431129,
+    "miss1": 0.07833003432511776,
+    "miss2+": 0.7616707236129191
+  },
+  "health": {
+    "cam": {
+      "cusum_k": 3.25,
+      "cusum_h": 30.84,
+      "checks": [
+        "view.motion",
+        "partner.visible",
+        "scene.light"
+      ]
+    },
+    "imu": {
+      "cusum_k": 2.68,
+      "cusum_h": 39.51,
+      "checks": [
+        "head.turn_rate",
+        "gait.cadence"
+      ]
+    },
+    "mics": {
+      "cusum_k": 2.82,
+      "cusum_h": 31.06,
+      "checks": [
+        "speech.activity",
+        "sound.level"
+      ]
+    }
+  },
+  "train_seconds": 134.4,
+  "note": "Twin data is SIMULATED (datasheet-grounded). Metrics here are held-out simulation metrics.",
+  "sha256": "d6d469f5983b7a137c91f37877fb742413b0112a8042c63e724de3b486bfda28"
+}

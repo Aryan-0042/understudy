@@ -1,0 +1,64 @@
+# Device profile: a real phone, streaming its own sensors from the browser (no simulation).
+# Calibration (60 s recording of this phone, understudy.onboard_live) fills in which gyro axis is "turning", the
+# camera's effective field of view, and trains the models; it writes artifacts/phone-live/profile.yaml.
+profile: phone-live/1
+device:
+  kind: phone
+  label: Your phone (live sensors)
+  provenance: LIVE
+  note: Real sensors, streamed from the phone's browser. Nothing here is simulated.
+tick_hz: 4
+
+sensors:
+  - id: cam
+    label: Rear camera
+    modality: camera
+    window_s: 1.0
+    timeout_s: 0.8
+    config: {hfov_deg: 65.0, face_template: none, flow_downsample: 1, blocked_contrast: 6.0}
+    spec: "160x120 grayscale @ 10 fps from the browser (getUserMedia)"
+  - id: imu
+    label: Gyro + accelerometer
+    modality: imu
+    rate_hz: 100
+    window_s: 2.0
+    timeout_s: 0.6
+    config: {gyro_range_dps: 2000, phone_frame: {yaw_axis: 2, yaw_sign: 1.0, pitch_axis: 1, pitch_sign: 1.0}}
+    spec: "DeviceMotion rotation rate + acceleration, resampled on the phone to 100 Hz"
+  - id: mics
+    label: Microphone
+    modality: mic_array
+    rate_hz: 16000
+    window_s: 1.0
+    timeout_s: 0.6
+    config: {}
+    spec: "Mono, 16 kHz, browser echo cancellation / noise suppression / auto gain OFF"
+
+quantities:
+  - {id: device.turn_rate, owner: imu,  feature: yaw_rate,   unit: °/s, label: Turn rate (gyro)}
+  - {id: device.shake,     owner: imu,  feature: bob,        unit: g,   label: Shake (accelerometer)}
+  - {id: view.motion,      owner: cam,  feature: flow_yaw,   unit: °/s, label: View motion (camera)}
+  - {id: view.shake,       owner: cam,  feature: bob,        unit: °/s, label: Image shake (camera)}
+  - {id: scene.light,      owner: cam,  feature: brightness, unit: DN,  label: Scene brightness}
+  - {id: sound.level,      owner: mics, feature: level_db,   unit: dB (uncal.), label: Sound level}
+  - {id: sound.activity,   owner: mics, feature: vad,        unit: "",  label: Voice / sound activity}
+
+physics:
+  - {quantity: device.turn_rate, rule: yaw_rate_from_optical_flow, needs: [cam]}
+  - {quantity: view.motion,      rule: optical_flow_from_gyro,     needs: [imu]}
+
+# Labelled automatically during calibration from the motion itself (see onboard_live.label_state).
+states: ["STILL", "HANDHELD", "WALKING"]
+
+faults:
+  cam:  [dropout, occlusion, stuck, noise]
+  imu:  [dropout, drift, stuck, noise]
+  mics: [dropout, stuck, noise]
+
+ui:
+  template: phone
+
+# Learned cross-checks are only trusted inside the conditions the calibration recording covered (e.g. a phone
+# calibrated while sitting has never seen walking). Physics rules (gyro <-> camera) are always on.
+engine:
+  ood_guard: true

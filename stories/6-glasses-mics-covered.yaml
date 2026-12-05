@@ -1,0 +1,46 @@
+id: glasses-mics-covered
+title: "Glasses: the microphones are covered"
+device: ar-glasses-twin
+summary: >
+  A scarf covers the glasses' microphones mid-conversation. The engine notices the sound no longer matches what the
+  camera sees, keeps track of whether the partner is speaking from their lip movement, and never captions a word it
+  did not hear.
+capabilities: [1, 3, 4, 5, 6]
+seed: 21
+machine: [{duration: 600, state: CONVERSATION, intensity: 0.8}]
+chapters:
+  - at: 0
+    title: A conversation
+    text: >
+      The wearer faces their partner. The microphones hear them, so "speaking" is Observed (blue).
+    focus: speech.activity
+    view: console
+    expect: {provenance: {speech.activity: OBSERVED}, state: {mics: HEALTHY}}
+  - at: 8
+    title: A scarf over the microphones
+    text: >
+      The mics still send audio, just muffled and quiet. Nothing reports an error. The engine sees the sound level
+      fall while the partner's lips keep moving.
+    do: [{inject: {sensor: mics, kind: occlusion}}]
+    focus: speech.activity
+    view: console
+  - at: 18
+    title: Speech, inferred from lips
+    text: >
+      "Someone speaking" is now AI-inferred (orange) from lip motion in the camera. The glasses say "probably
+      speaking, can't hear". No caption is invented.
+    focus: speech.activity
+    view: engine
+    expect: {state: {mics: [FAILED, DEGRADED]}, provenance: {speech.activity: AI_INFERRED}}
+  - at: 30
+    title: Scarf removed
+    text: The microphones are uncovered and must agree with the lips for a probation period before they are trusted.
+    do: [{clear: mics}]
+    focus: speech.activity
+    view: console
+  - at: 42
+    title: Hearing again
+    text: Speech is Observed again.
+    focus: speech.activity
+    view: console
+    expect: {state: {mics: HEALTHY}, provenance: {speech.activity: OBSERVED}}

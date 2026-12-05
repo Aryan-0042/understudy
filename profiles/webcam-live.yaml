@@ -1,0 +1,59 @@
+# Device profile: you, live, through this computer's webcam and microphone, with a face tracker running in the
+# browser (MediaPipe Face Landmarker). The glasses story with a real face: cover or mute the microphone and the engine
+# infers that you are speaking from your lips; cover the camera and it infers that you are there from your voice.
+# Calibration (60-180 s of you talking, listening and stepping away) trains the models on your own data.
+profile: webcam-live/1
+device:
+  kind: webcam
+  label: You, live (webcam, face tracker, microphone)
+  provenance: LIVE
+  note: Real sensors from this computer's browser. Nothing here is simulated.
+tick_hz: 4
+
+sensors:
+  - id: cam
+    label: Webcam
+    modality: camera
+    window_s: 1.0
+    timeout_s: 0.8
+    config: {hfov_deg: 60.0, face_template: none, flow_downsample: 1, blocked_contrast: 6.0}
+    spec: "160x120 grayscale @ 10 fps from the browser (getUserMedia)"
+  - id: face
+    label: Face tracker
+    modality: face_tracker
+    rate_hz: 10
+    window_s: 1.5
+    timeout_s: 0.8
+    config: {}
+    spec: "MediaPipe Face Landmarker in the browser, 10 Hz: face present, jaw opening, position"
+  - id: mics
+    label: Microphone
+    modality: mic_array
+    rate_hz: 16000
+    window_s: 1.0
+    timeout_s: 0.6
+    config: {}
+    spec: "Mono, 16 kHz, echo cancellation / noise suppression / auto gain OFF"
+
+quantities:
+  - {id: person.visible,  owner: face, feature: present,    unit: "",  label: Someone in view}
+  - {id: person.lips,     owner: face, feature: lip,        unit: "",  label: Lip motion}
+  - {id: speech.activity, owner: mics, feature: vad,        unit: "",  label: Someone speaking}
+  - {id: sound.level,     owner: mics, feature: level_db,   unit: dB (uncal.), label: Sound level}
+  - {id: scene.light,     owner: cam,  feature: brightness, unit: DN,  label: Scene brightness}
+
+physics: []
+
+# Labelled automatically during calibration from the data itself (see onboard_live.label_face).
+states: ["TALKING", "LISTENING", "AWAY"]
+
+faults:
+  cam:  [dropout, occlusion, stuck, noise]
+  face: [dropout, stuck]
+  mics: [dropout, occlusion, stuck, noise]
+
+ui:
+  template: face
+
+engine:
+  ood_guard: true

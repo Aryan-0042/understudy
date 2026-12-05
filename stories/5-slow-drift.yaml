@@ -1,0 +1,45 @@
+id: slow-drift
+title: The slow drift
+device: pump-motor-twin
+summary: >
+  The hardest kind of fault: the bearing RTD drifts slowly, giving plausible but wrong numbers. First the engine
+  admits it cannot tell whether the RTD or the thermal camera is wrong. As evidence builds, it pins the fault on the RTD.
+capabilities: [1, 2, 3, 6]
+seed: 15
+chapters:
+  - at: 0
+    title: Two thermometers agree
+    text: Bearing temperature comes from an RTD. The thermal camera sees the same spot from outside.
+    focus: bearing.temp
+    view: console
+    expect: {provenance: {bearing.temp: OBSERVED}}
+  - at: 8
+    title: The RTD starts to drift
+    text: >
+      Its reading creeps upward. Each value looks plausible on its own, so no single-sensor check can flag it.
+    do: [{inject: {sensor: rtd, kind: drift, severity: 2.0}}]
+    focus: bearing.temp
+    view: console
+  - at: 17
+    title: An honest "I can't tell which"
+    text: >
+      The RTD and the camera now disagree, and removing either one explains the gap equally well. So the engine marks
+      both as DEGRADED and AMBIGUOUS instead of blaming one at random.
+    focus: bearing.temp
+    view: console
+    expect: {state: {rtd: DEGRADED, thermal: DEGRADED}, reason: {rtd: AMBIGUOUS, thermal: AMBIGUOUS}}
+  - at: 27
+    title: Evidence settles it
+    text: >
+      As the drift grows, the other sensors (current, load, vibration) side with the camera. The engine now blames
+      the RTD alone, clears the camera, and infers bearing temperature instead of showing the drifting number.
+    focus: bearing.temp
+    view: engine
+    expect: {state: {rtd: FAILED, thermal: HEALTHY}, provenance: {bearing.temp: AI_INFERRED}}
+  - at: 43
+    title: Recalibrated
+    text: The RTD is recalibrated. It has to agree with the inferred range on probation before it is trusted.
+    do: [{clear: rtd}]
+    focus: bearing.temp
+    view: console
+    expect: {state: {rtd: HEALTHY}, readmitted: [rtd]}

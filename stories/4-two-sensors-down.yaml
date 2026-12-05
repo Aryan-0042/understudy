@@ -1,0 +1,50 @@
+id: two-sensors-down
+title: Two sensors down on a faulty machine
+device: pump-motor-twin
+summary: >
+  The machine has an early bearing defect. We take away the motor accelerometer and then the tachometer. Speed falls
+  back to a different physics rule, and the machine-condition verdict is marked as partly inferred.
+capabilities: [2, 3, 4, 5]
+seed: 14
+machine: [{duration: 900, state: BEARING_OUTER_RACE, load: 0.7, severity: 1.0}]
+chapters:
+  - at: 0
+    title: A bearing defect, fully observed
+    text: >
+      The outer race of the motor bearing is starting to fail. With all seven sensors, the engine names the condition.
+    focus: vib.env_bpfo
+    view: console
+    expect: {state_in_set: BEARING_OUTER_RACE}
+  - at: 8
+    title: Motor accelerometer lost
+    text: >
+      The drive-end accelerometer, the best witness for this defect, disconnects. The bearing-defect envelope is now
+      inferred, and the condition panel says it is partly inferred.
+    do: [{inject: {sensor: acc_de, kind: dropout}}]
+    focus: vib.env_bpfo
+    view: engine
+    expect: {state: {acc_de: FAILED}, provenance: {vib.env_bpfo: AI_INFERRED}}
+  - at: 20
+    title: Tachometer lost too
+    text: >
+      Now the tachometer goes as well. Speed is still worked out with physics, this time from the pump accelerometer's
+      spectrum, because the motor one is gone.
+    do: [{inject: {sensor: tacho, kind: dropout}}]
+    focus: shaft.rpm
+    view: engine
+    expect: {state: {tacho: FAILED, acc_de: FAILED}, provenance: {shaft.rpm: AI_INFERRED},
+             method: {shaft.rpm: "physics:rpm_from_vibration_1x_pump"}}
+  - at: 32
+    title: The verdict, honestly labelled
+    text: >
+      The machine-condition verdict is still given, but it is marked AI-inferred because two of its inputs are
+      missing. If the evidence were weaker, the 90% set would list more than one condition instead of guessing.
+    focus: vib.env_bpfo
+    view: console
+    expect: {condition_provenance: AI_INFERRED, state_in_set: BEARING_OUTER_RACE}
+  - at: 44
+    title: Both repaired
+    text: Both sensors return and go through probation one at a time.
+    do: [{clear: all}]
+    focus: shaft.rpm
+    view: console

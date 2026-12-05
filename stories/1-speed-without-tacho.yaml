@@ -1,0 +1,55 @@
+id: speed-without-tacho
+title: Speed without a tachometer
+device: pump-motor-twin
+summary: >
+  The tachometer cable is cut. The engine notices within a second, works out shaft speed from the vibration
+  spectrum instead, labels it AI-inferred with a calibrated range, and re-admits the sensor only after it proves itself.
+capabilities: [1, 3, 4, 5, 6]
+seed: 11
+chapters:
+  - at: 0
+    title: A healthy machine
+    text: >
+      Seven sensors on a pump and motor, all healthy. Every reading is blue: Observed, measured by its own sensor.
+    focus: shaft.rpm
+    view: console
+    expect: {provenance: {shaft.rpm: OBSERVED}, state: {tacho: HEALTHY}}
+  - at: 8
+    title: The tachometer cable is cut
+    text: >
+      We cut the tachometer's signal. The engine is not told. It sees the data stop and marks the sensor FAILED.
+    do: [{inject: {sensor: tacho, kind: dropout}}]
+    focus: shaft.rpm
+    view: console
+    expect: {state: {tacho: FAILED}, reason: {tacho: NO_DATA}, provenance: {shaft.rpm: AI_INFERRED}}
+  - at: 15
+    title: Speed from physics
+    text: >
+      Shaft speed now comes from the 1× peak in the motor's vibration spectrum. It is orange and hatched:
+      AI-inferred, with a 90% range calibrated on held-out data. It is never shown as a measurement.
+    focus: shaft.rpm
+    view: engine
+    expect: {provenance: {shaft.rpm: AI_INFERRED}, method: {shaft.rpm: "physics:rpm_from_vibration_1x"}}
+  - at: 27
+    title: Backups stay ready
+    text: >
+      The current-sideband rule, the ML model and the last good value are computed alongside, so if the vibration
+      sensor also failed the engine would step down to the next one.
+    focus: shaft.rpm
+    view: engine
+  - at: 37
+    title: Repaired, on probation
+    text: >
+      The cable is fixed. The engine does not trust it straight away: for two seconds it checks the returning readings
+      against its own inferred range.
+    do: [{clear: tacho}]
+    focus: shaft.rpm
+    view: console
+  - at: 47
+    title: Re-admitted
+    text: >
+      The tachometer passed probation and speed is Observed again. The outage report shows how often its readings
+      landed inside the range the engine had been inferring.
+    focus: shaft.rpm
+    view: console
+    expect: {state: {tacho: HEALTHY}, provenance: {shaft.rpm: OBSERVED}, readmitted: [tacho]}

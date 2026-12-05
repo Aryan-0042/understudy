@@ -1,0 +1,1179 @@
+{
+ "schema": "understudy.readiness/1",
+ "device": "skab-pump",
+ "profile": "skab-pump/1",
+ "bundle_sha256": "8a3d745f2519ef052388243b5eb9dfa4242cdc5a2c90df6a6cedb1d17a090927",
+ "dataset": "SKAB (GPL-3.0), held-out recordings",
+ "split": {
+  "train": [
+   "anomaly-free/anomaly-free",
+   "valve1/0",
+   "valve1/1",
+   "valve1/2",
+   "valve1/3",
+   "valve1/4",
+   "valve1/5",
+   "valve1/6",
+   "valve1/7",
+   "valve1/8",
+   "valve1/9",
+   "other/1",
+   "other/2",
+   "other/3",
+   "other/4",
+   "other/5",
+   "other/6",
+   "other/7",
+   "other/8"
+  ],
+  "cal": [
+   "valve1/10",
+   "valve1/11",
+   "valve1/12",
+   "other/9",
+   "other/10",
+   "other/11",
+   "valve2/0"
+  ],
+  "test": [
+   "valve1/13",
+   "valve1/14",
+   "valve1/15",
+   "valve2/1",
+   "valve2/2",
+   "valve2/3",
+   "other/12",
+   "other/13",
+   "other/14"
+  ]
+ },
+ "inferability": [
+  {
+   "quantity": "vib1.rms",
+   "sensor": "acc1",
+   "label": "Vibration 1",
+   "unit": "g",
+   "n_test": 10067,
+   "mae": 0.02964,
+   "nmae": 0.291,
+   "r2": 0.78,
+   "coverage_90": 0.796,
+   "median_width": 0.06668,
+   "mae_vs_prior": 0.268,
+   "verdict": "partial",
+   "calibration": {
+    "stratum": "ml|miss0|none",
+    "n": 2067
+   }
+  },
+  {
+   "quantity": "vib2.rms",
+   "sensor": "acc2",
+   "label": "Vibration 2",
+   "unit": "g",
+   "n_test": 10067,
+   "mae": 0.01317,
+   "nmae": 0.113,
+   "r2": 0.951,
+   "coverage_90": 0.912,
+   "median_width": 0.04021,
+   "mae_vs_prior": 0.101,
+   "verdict": "good",
+   "calibration": {
+    "stratum": "ml|miss0|none",
+    "n": 2106
+   }
+  },
+  {
+   "quantity": "motor.current",
+   "sensor": "current",
+   "label": "Motor current",
+   "unit": "A",
+   "n_test": 10067,
+   "mae": 0.33641,
+   "nmae": 0.463,
+   "r2": 0.602,
+   "coverage_90": 0.882,
+   "median_width": 0.89812,
+   "mae_vs_prior": 0.448,
+   "verdict": "partial",
+   "calibration": {
+    "stratum": "ml|miss0|none",
+    "n": 2079
+   }
+  },
+  {
+   "quantity": "loop.pressure",
+   "sensor": "pressure",
+   "label": "Loop pressure",
+   "unit": "bar",
+   "n_test": 10067,
+   "mae": 0.14073,
+   "nmae": 0.706,
+   "r2": 0.001,
+   "coverage_90": 0.933,
+   "median_width": 0.68452,
+   "mae_vs_prior": 0.942,
+   "verdict": "not inferable",
+   "calibration": {
+    "stratum": "ml|miss0|none",
+    "n": 2044
+   }
+  },
+  {
+   "quantity": "motor.temp",
+   "sensor": "temp",
+   "label": "Motor temperature",
+   "unit": "\u00b0C",
+   "n_test": 10067,
+   "mae": 4.48975,
+   "nmae": 0.547,
+   "r2": 0.677,
+   "coverage_90": 0.644,
+   "median_width": 14.48214,
+   "mae_vs_prior": 0.411,
+   "verdict": "partial",
+   "calibration": {
+    "stratum": "ml|miss0|none",
+    "n": 2101
+   }
+  },
+  {
+   "quantity": "fluid.temp",
+   "sensor": "thermo",
+   "label": "Fluid temperature",
+   "unit": "\u00b0C",
+   "n_test": 10067,
+   "mae": 0.73462,
+   "nmae": 0.294,
+   "r2": 0.82,
+   "coverage_90": 0.968,
+   "median_width": 3.16036,
+   "mae_vs_prior": 0.301,
+   "verdict": "good",
+   "calibration": {
+    "stratum": "ml|miss0|none",
+    "n": 2186
+   }
+  },
+  {
+   "quantity": "motor.voltage",
+   "sensor": "voltage",
+   "label": "Motor voltage",
+   "unit": "V",
+   "n_test": 10067,
+   "mae": 5.87454,
+   "nmae": 0.707,
+   "r2": 0.175,
+   "coverage_90": 0.915,
+   "median_width": 27.02671,
+   "mae_vs_prior": 0.898,
+   "verdict": "not inferable",
+   "calibration": {
+    "stratum": "ml|miss0|none",
+    "n": 2108
+   }
+  },
+  {
+   "quantity": "loop.flow",
+   "sensor": "flow",
+   "label": "Flow rate",
+   "unit": "L/min",
+   "n_test": 10067,
+   "mae": 9.84389,
+   "nmae": 0.234,
+   "r2": 0.692,
+   "coverage_90": 0.777,
+   "median_width": 40.75003,
+   "mae_vs_prior": 0.196,
+   "verdict": "partial",
+   "calibration": {
+    "stratum": "ml|miss0|none",
+    "n": 2209
+   }
+  }
+ ],
+ "learning_curve": {
+  "points": {
+   "vib1.rms": [
+    {
+     "minutes": 5,
+     "nmae": 0.667
+    },
+    {
+     "minutes": 10,
+     "nmae": 0.666
+    },
+    {
+     "minutes": 20,
+     "nmae": 0.666
+    },
+    {
+     "minutes": 40,
+     "nmae": 0.518
+    },
+    {
+     "minutes": 80,
+     "nmae": 0.543
+    },
+    {
+     "minutes": 160,
+     "nmae": 0.373
+    },
+    {
+     "minutes": 320,
+     "nmae": 0.243
+    },
+    {
+     "minutes": 515.4,
+     "nmae": 0.117
+    }
+   ],
+   "vib2.rms": [
+    {
+     "minutes": 5,
+     "nmae": 0.67
+    },
+    {
+     "minutes": 10,
+     "nmae": 0.67
+    },
+    {
+     "minutes": 20,
+     "nmae": 0.666
+    },
+    {
+     "minutes": 40,
+     "nmae": 0.444
+    },
+    {
+     "minutes": 80,
+     "nmae": 0.498
+    },
+    {
+     "minutes": 160,
+     "nmae": 0.213
+    },
+    {
+     "minutes": 320,
+     "nmae": 0.316
+    },
+    {
+     "minutes": 515.4,
+     "nmae": 0.113
+    }
+   ],
+   "motor.current": [
+    {
+     "minutes": 5,
+     "nmae": 0.754
+    },
+    {
+     "minutes": 10,
+     "nmae": 0.792
+    },
+    {
+     "minutes": 20,
+     "nmae": 0.778
+    },
+    {
+     "minutes": 40,
+     "nmae": 0.579
+    },
+    {
+     "minutes": 80,
+     "nmae": 0.583
+    },
+    {
+     "minutes": 160,
+     "nmae": 0.379
+    },
+    {
+     "minutes": 320,
+     "nmae": 0.369
+    },
+    {
+     "minutes": 515.4,
+     "nmae": 0.316
+    }
+   ],
+   "loop.pressure": [
+    {
+     "minutes": 5,
+     "nmae": 0.754
+    },
+    {
+     "minutes": 10,
+     "nmae": 0.784
+    },
+    {
+     "minutes": 20,
+     "nmae": 0.778
+    },
+    {
+     "minutes": 40,
+     "nmae": 0.821
+    },
+    {
+     "minutes": 80,
+     "nmae": 0.75
+    },
+    {
+     "minutes": 160,
+     "nmae": 0.737
+    },
+    {
+     "minutes": 320,
+     "nmae": 0.738
+    },
+    {
+     "minutes": 515.4,
+     "nmae": 0.757
+    }
+   ],
+   "motor.temp": [
+    {
+     "minutes": 5,
+     "nmae": 0.726
+    },
+    {
+     "minutes": 10,
+     "nmae": 0.779
+    },
+    {
+     "minutes": 20,
+     "nmae": 0.749
+    },
+    {
+     "minutes": 40,
+     "nmae": 0.185
+    },
+    {
+     "minutes": 80,
+     "nmae": 0.267
+    },
+    {
+     "minutes": 160,
+     "nmae": 0.331
+    },
+    {
+     "minutes": 320,
+     "nmae": 1.096
+    },
+    {
+     "minutes": 515.4,
+     "nmae": 0.251
+    }
+   ],
+   "fluid.temp": [
+    {
+     "minutes": 5,
+     "nmae": 0.715
+    },
+    {
+     "minutes": 10,
+     "nmae": 0.715
+    },
+    {
+     "minutes": 20,
+     "nmae": 0.705
+    },
+    {
+     "minutes": 40,
+     "nmae": 1.017
+    },
+    {
+     "minutes": 80,
+     "nmae": 0.979
+    },
+    {
+     "minutes": 160,
+     "nmae": 0.563
+    },
+    {
+     "minutes": 320,
+     "nmae": 0.248
+    },
+    {
+     "minutes": 515.4,
+     "nmae": 0.263
+    }
+   ],
+   "motor.voltage": [
+    {
+     "minutes": 5,
+     "nmae": 0.883
+    },
+    {
+     "minutes": 10,
+     "nmae": 0.877
+    },
+    {
+     "minutes": 20,
+     "nmae": 1.051
+    },
+    {
+     "minutes": 40,
+     "nmae": 0.824
+    },
+    {
+     "minutes": 80,
+     "nmae": 0.922
+    },
+    {
+     "minutes": 160,
+     "nmae": 0.747
+    },
+    {
+     "minutes": 320,
+     "nmae": 0.723
+    },
+    {
+     "minutes": 515.4,
+     "nmae": 0.727
+    }
+   ],
+   "loop.flow": [
+    {
+     "minutes": 5,
+     "nmae": 0.617
+    },
+    {
+     "minutes": 10,
+     "nmae": 0.617
+    },
+    {
+     "minutes": 20,
+     "nmae": 0.632
+    },
+    {
+     "minutes": 40,
+     "nmae": 0.396
+    },
+    {
+     "minutes": 80,
+     "nmae": 0.573
+    },
+    {
+     "minutes": 160,
+     "nmae": 0.305
+    },
+    {
+     "minutes": 320,
+     "nmae": 0.437
+    },
+    {
+     "minutes": 515.4,
+     "nmae": 0.177
+    }
+   ]
+  },
+  "minutes_to_within_10pct": {
+   "vib1.rms": 515.4,
+   "vib2.rms": 515.4,
+   "motor.current": 515.4,
+   "loop.pressure": 5,
+   "motor.temp": 40,
+   "fluid.temp": 320,
+   "motor.voltage": 160,
+   "loop.flow": 515.4
+  },
+  "total_minutes": 515.4
+ },
+ "condition": {
+  "accuracy_all": 0.784,
+  "majority_baseline": 0.648,
+  "accuracy_without": {
+   "acc1": 0.828,
+   "acc2": 0.837,
+   "current": 0.785,
+   "pressure": 0.784,
+   "temp": 0.778,
+   "thermo": 0.833,
+   "voltage": 0.785,
+   "flow": 0.562
+  }
+ },
+ "false_alarms": {
+  "hours": 2.87,
+  "false_alarms": 5,
+  "per_hour": 1.74,
+  "by_sensor": {
+   "acc1": 0,
+   "acc2": 0,
+   "current": 0,
+   "pressure": 0,
+   "temp": 0,
+   "thermo": 1,
+   "voltage": 0,
+   "flow": 4
+  },
+  "by_reason": {
+   "INCONSISTENT": 5
+  },
+  "during_labelled_anomaly": 4,
+  "recording_gaps": {
+   "episodes": 66,
+   "sensor_events_absorbed": 525
+  },
+  "crosscheck_paused_share": 0.335,
+  "latency_p95_ms": 15.99,
+  "without_pause": {
+   "hours": 2.87,
+   "false_alarms": 52,
+   "per_hour": 18.1,
+   "by_sensor": {
+    "acc1": 0,
+    "acc2": 0,
+    "current": 0,
+    "pressure": 0,
+    "temp": 27,
+    "thermo": 1,
+    "voltage": 0,
+    "flow": 24
+   },
+   "by_reason": {
+    "INCONSISTENT": 52
+   },
+   "during_labelled_anomaly": 22,
+   "recording_gaps": {
+    "episodes": 66,
+    "sensor_events_absorbed": 517
+   },
+   "crosscheck_paused_share": 0.0,
+   "latency_p95_ms": 17.61
+  }
+ },
+ "detection": {
+  "window_s": 120.0,
+  "summary": {
+   "dropout": {
+    "trials": 16,
+    "detected": 16,
+    "median_s": 2.0
+   },
+   "stuck": {
+    "trials": 16,
+    "detected": 16,
+    "median_s": 8.0
+   },
+   "drift": {
+    "trials": 16,
+    "detected": 12,
+    "median_s": 68.5
+   },
+   "noise": {
+    "trials": 16,
+    "detected": 14,
+    "median_s": 31.0
+   }
+  },
+  "trials": [
+   {
+    "sensor": "acc1",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve1/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "acc1",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve2/3",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "acc1",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "valve2/2",
+    "machine_label": "NORMAL",
+    "detected_after_s": 8.0
+   },
+   {
+    "sensor": "acc1",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "valve2/2",
+    "machine_label": "NORMAL",
+    "detected_after_s": 7.0
+   },
+   {
+    "sensor": "acc1",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "other/12",
+    "machine_label": "NORMAL",
+    "detected_after_s": null
+   },
+   {
+    "sensor": "acc1",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "other/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 1.0
+   },
+   {
+    "sensor": "acc1",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "valve2/1",
+    "machine_label": "NORMAL",
+    "detected_after_s": 29.0
+   },
+   {
+    "sensor": "acc1",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "other/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 52.0
+   },
+   {
+    "sensor": "acc2",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve1/15",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "acc2",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "other/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "acc2",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "other/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 8.0
+   },
+   {
+    "sensor": "acc2",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "valve1/15",
+    "machine_label": "NORMAL",
+    "detected_after_s": 8.0
+   },
+   {
+    "sensor": "acc2",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "other/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": null
+   },
+   {
+    "sensor": "acc2",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "other/12",
+    "machine_label": "NORMAL",
+    "detected_after_s": null
+   },
+   {
+    "sensor": "acc2",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "other/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 1.0
+   },
+   {
+    "sensor": "acc2",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "other/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 6.0
+   },
+   {
+    "sensor": "current",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve1/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "current",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve1/15",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "current",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "other/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 1.0
+   },
+   {
+    "sensor": "current",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "valve2/3",
+    "machine_label": "NORMAL",
+    "detected_after_s": 5.0
+   },
+   {
+    "sensor": "current",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "valve2/3",
+    "machine_label": "NORMAL",
+    "detected_after_s": 37.0
+   },
+   {
+    "sensor": "current",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "valve2/1",
+    "machine_label": "NORMAL",
+    "detected_after_s": 33.0
+   },
+   {
+    "sensor": "current",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "valve2/1",
+    "machine_label": "NORMAL",
+    "detected_after_s": 20.0
+   },
+   {
+    "sensor": "current",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "other/12",
+    "machine_label": "NORMAL",
+    "detected_after_s": null
+   },
+   {
+    "sensor": "pressure",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve1/15",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "pressure",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve1/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "pressure",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "other/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 5.0
+   },
+   {
+    "sensor": "pressure",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "valve1/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 44.0
+   },
+   {
+    "sensor": "pressure",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "valve1/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 74.0
+   },
+   {
+    "sensor": "pressure",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "valve1/15",
+    "machine_label": "NORMAL",
+    "detected_after_s": 72.0
+   },
+   {
+    "sensor": "pressure",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "valve2/2",
+    "machine_label": "NORMAL",
+    "detected_after_s": 43.0
+   },
+   {
+    "sensor": "pressure",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "valve1/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 100.0
+   },
+   {
+    "sensor": "temp",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve2/3",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "temp",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "other/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "temp",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "other/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 7.0
+   },
+   {
+    "sensor": "temp",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "valve2/1",
+    "machine_label": "NORMAL",
+    "detected_after_s": 8.0
+   },
+   {
+    "sensor": "temp",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "other/12",
+    "machine_label": "NORMAL",
+    "detected_after_s": null
+   },
+   {
+    "sensor": "temp",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "valve2/1",
+    "machine_label": "NORMAL",
+    "detected_after_s": 70.0
+   },
+   {
+    "sensor": "temp",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "valve2/3",
+    "machine_label": "NORMAL",
+    "detected_after_s": 33.0
+   },
+   {
+    "sensor": "temp",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "other/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 7.0
+   },
+   {
+    "sensor": "thermo",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve2/2",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "thermo",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve2/1",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "thermo",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "other/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 12.0
+   },
+   {
+    "sensor": "thermo",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "other/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 12.0
+   },
+   {
+    "sensor": "thermo",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "valve1/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 68.0
+   },
+   {
+    "sensor": "thermo",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "other/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 73.0
+   },
+   {
+    "sensor": "thermo",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "valve1/15",
+    "machine_label": "NORMAL",
+    "detected_after_s": 45.0
+   },
+   {
+    "sensor": "thermo",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "valve1/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 38.0
+   },
+   {
+    "sensor": "voltage",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "other/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "voltage",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve2/2",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "voltage",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "valve1/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 8.0
+   },
+   {
+    "sensor": "voltage",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "valve2/2",
+    "machine_label": "NORMAL",
+    "detected_after_s": 8.0
+   },
+   {
+    "sensor": "voltage",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "valve1/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 69.0
+   },
+   {
+    "sensor": "voltage",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "valve1/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 72.0
+   },
+   {
+    "sensor": "voltage",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "valve2/2",
+    "machine_label": "NORMAL",
+    "detected_after_s": 81.0
+   },
+   {
+    "sensor": "voltage",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "other/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": null
+   },
+   {
+    "sensor": "flow",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "other/12",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "flow",
+    "kind": "dropout",
+    "severity": 1.0,
+    "recording": "valve2/1",
+    "machine_label": "NORMAL",
+    "detected_after_s": 2.0
+   },
+   {
+    "sensor": "flow",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "valve1/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 94.0
+   },
+   {
+    "sensor": "flow",
+    "kind": "stuck",
+    "severity": 1.0,
+    "recording": "valve1/15",
+    "machine_label": "NORMAL",
+    "detected_after_s": 94.0
+   },
+   {
+    "sensor": "flow",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "valve1/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 19.0
+   },
+   {
+    "sensor": "flow",
+    "kind": "drift",
+    "severity": 2.0,
+    "recording": "other/13",
+    "machine_label": "NORMAL",
+    "detected_after_s": 16.0
+   },
+   {
+    "sensor": "flow",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "valve1/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 15.0
+   },
+   {
+    "sensor": "flow",
+    "kind": "noise",
+    "severity": 2.0,
+    "recording": "valve1/14",
+    "machine_label": "NORMAL",
+    "detected_after_s": 4.0
+   }
+  ],
+  "without_pause": {
+   "dropout": {
+    "trials": 16,
+    "detected": 16,
+    "median_s": 2.0
+   },
+   "stuck": {
+    "trials": 16,
+    "detected": 16,
+    "median_s": 8.0
+   },
+   "drift": {
+    "trials": 16,
+    "detected": 14,
+    "median_s": 65.0
+   },
+   "noise": {
+    "trials": 16,
+    "detected": 16,
+    "median_s": 20.0
+   }
+  }
+ },
+ "seconds": 725.1,
+ "notes": [
+  "All metrics are on recordings never used for training or calibration.",
+  "Coverage is the share of held-out values inside the 90% interval with all other sensors present.",
+  "Learning curves use the median model only, without masking, to isolate data volume.",
+  "False alarms: FAILED verdicts on held-out data with no injected faults. Moments when every sensor went silent together are recording gaps and are counted separately.",
+  "Detection: faults injected at random moments of held-out recordings; time until the sensor leaves HEALTHY, within 120 s. Fault sizes are relative to each sensor's spread in training data (noise: 1.5 x severity x spread; drift: 2% of spread per second x severity).",
+  "Alarm limits were set by running the engine over the calibration recordings (not the test recordings) with no faults."
+ ],
+ "history": [
+  {
+   "run": 1,
+   "false_alarms_per_hour": 9.75,
+   "false_alarms_per_hour_no_pause": 21.93,
+   "detected": {
+    "dropout": "16/16",
+    "stuck": "14/16",
+    "drift": "12/16",
+    "noise": "2/16"
+   },
+   "change": "First held-out run: anomaly-aware pause, source-offline status."
+  },
+  {
+   "run": 2,
+   "false_alarms_per_hour": 6.61,
+   "false_alarms_per_hour_no_pause": 17.75,
+   "detected": {
+    "dropout": "16/16",
+    "stuck": "14/16",
+    "drift": "12/16",
+    "noise": "14/16"
+   },
+   "change": "Alarm limits set by running the engine on calibration recordings. Injected faults sized by each sensor's training spread (run 1's noise fault was near zero on 1 Hz sensors, a test bug)."
+  },
+  {
+   "run": 3,
+   "false_alarms_per_hour": 2.44,
+   "false_alarms_per_hour_no_pause": 21.58,
+   "detected": {
+    "dropout": "16/16",
+    "stuck": "14/16",
+    "drift": "12/16",
+    "noise": "14/16"
+   },
+   "change": "Slow residual baseline (10-minute time constant, learned only while a sensor is fully trusted) absorbs per-recording offsets. Motor-temperature false alarms 12 -> 0."
+  },
+  {
+   "run": 4,
+   "false_alarms_per_hour": 2.44,
+   "false_alarms_per_hour_no_pause": 21.58,
+   "detected": {
+    "dropout": "16/16",
+    "stuck": "14/16",
+    "drift": "12/16",
+    "noise": "14/16"
+   },
+   "change": "Small-sample conformal: strata with 9-29 calibration scores now use their finite-sample quantile instead of a fixed fallback (found while calibrating phones)"
+  },
+  {
+   "run": 5,
+   "false_alarms_per_hour": 1.74,
+   "false_alarms_per_hour_no_pause": 18.1,
+   "detected": {
+    "dropout": "16/16",
+    "stuck": "16/16",
+    "drift": "12/16",
+    "noise": "14/16"
+   },
+   "change": "Persistence limit on the CUSUM (one tick may add at most half the alarm limit), and a fault-injector fix (\"stuck\" now freezes the last packet that carried data), both found by the twin benchmark run 1. The stuck gain (14 -> 16 of 16) is the injector fix."
+  }
+ ]
+}

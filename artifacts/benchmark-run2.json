@@ -1,0 +1,827 @@
+{
+ "schema": "understudy.benchmark/1",
+ "date": "2026-12-02",
+ "seconds": 1513,
+ "setup": {
+  "devices": [
+   "pump-motor-twin",
+   "ar-glasses-twin"
+  ],
+  "seeds": 3,
+  "clean_s": 30.0,
+  "fault_s": 60.0,
+  "after_s": 30.0,
+  "severity": 1.0,
+  "first_seed": 6000
+ },
+ "all": {
+  "H1": {
+   "coverage": 0.8728,
+   "ticks": 25789,
+   "scenarios": 70,
+   "ci95_bootstrap": [
+    0.8294,
+    0.9107
+   ],
+   "ci95_wilson_ticks": [
+    0.8687,
+    0.8768
+   ],
+   "pass": true
+  },
+  "H2": {
+   "median_err_shown": 0.0101,
+   "median_err_sensor": 0.0863,
+   "median_err_hold_last": 0.0176,
+   "units": "fraction of the quantity's normal range (5-95 percentile span in training)",
+   "difference_sensor_minus_shown": 0.0761,
+   "ci95_bootstrap": [
+    0.015,
+    0.1445
+   ],
+   "scenarios": 96,
+   "pass": true
+  },
+  "H3a": {
+   "detected": 51,
+   "scenarios": 51,
+   "rate": 1.0,
+   "ci95_wilson": [
+    0.93,
+    1.0
+   ],
+   "median_delay_s": 1.0,
+   "limit_s": 5.0,
+   "pass": true
+  },
+  "H3b": {
+   "detected": 27,
+   "scenarios": 45,
+   "rate": 0.6,
+   "ci95_wilson": [
+    0.4545,
+    0.7298
+   ],
+   "median_delay_s": 8.5,
+   "limit_s": 60.0,
+   "pass": false
+  },
+  "H4": {
+   "alarms": 0,
+   "hours": 2.93,
+   "per_hour": 0.0,
+   "ci95_poisson": [
+    0.0,
+    1.258
+   ],
+   "pass": true
+  },
+  "H5": {
+   "provenance_violations": 0,
+   "observed_from_failed_sensor": 0,
+   "pass": true
+  },
+  "collateral": {
+   "scenarios_with_another_sensor_failed": 10,
+   "of": 96,
+   "examples": [
+    "ar-glasses-twin:imu:noise->['cam']",
+    "ar-glasses-twin:mics:noise->['cam']",
+    "pump-motor-twin:acc_de:loose_mount->['acc_pump']",
+    "pump-motor-twin:acc_de:saturation->['acc_pump']",
+    "pump-motor-twin:rtd:drift->['thermal']",
+    "pump-motor-twin:rtd:dropout->['thermal']",
+    "pump-motor-twin:rtd:stuck->['thermal']",
+    "pump-motor-twin:thermal:dropout->['rtd']",
+    "pump-motor-twin:thermal:occlusion->['rtd']",
+    "pump-motor-twin:thermal:stuck->['rtd']"
+   ]
+  }
+ },
+ "by_device": {
+  "pump-motor-twin": {
+   "H1": {
+    "coverage": 0.7984,
+    "ticks": 9837,
+    "scenarios": 39,
+    "ci95_bootstrap": [
+     0.6931,
+     0.8864
+    ],
+    "ci95_wilson_ticks": [
+     0.7904,
+     0.8062
+    ],
+    "pass": false
+   },
+   "H2": {
+    "median_err_shown": 0.01,
+    "median_err_sensor": 0.057,
+    "median_err_hold_last": 0.0149,
+    "units": "fraction of the quantity's normal range (5-95 percentile span in training)",
+    "difference_sensor_minus_shown": 0.047,
+    "ci95_bootstrap": [
+     0.0023,
+     0.18
+    ],
+    "scenarios": 63,
+    "pass": true
+   },
+   "H3a": {
+    "detected": 33,
+    "scenarios": 33,
+    "rate": 1.0,
+    "ci95_wilson": [
+     0.8957,
+     1.0
+    ],
+    "median_delay_s": 1.0,
+    "limit_s": 5.0,
+    "pass": true
+   },
+   "H3b": {
+    "detected": 12,
+    "scenarios": 30,
+    "rate": 0.4,
+    "ci95_wilson": [
+     0.2459,
+     0.5768
+    ],
+    "median_delay_s": 14.5,
+    "limit_s": 60.0,
+    "pass": false
+   },
+   "H4": {
+    "alarms": 0,
+    "hours": 1.93,
+    "per_hour": 0.0,
+    "ci95_poisson": [
+     0.0,
+     1.916
+    ],
+    "pass": true
+   },
+   "H5": {
+    "provenance_violations": 0,
+    "observed_from_failed_sensor": 0,
+    "pass": true
+   },
+   "collateral": {
+    "scenarios_with_another_sensor_failed": 8,
+    "of": 63,
+    "examples": [
+     "pump-motor-twin:acc_de:loose_mount->['acc_pump']",
+     "pump-motor-twin:acc_de:saturation->['acc_pump']",
+     "pump-motor-twin:rtd:drift->['thermal']",
+     "pump-motor-twin:rtd:dropout->['thermal']",
+     "pump-motor-twin:rtd:stuck->['thermal']",
+     "pump-motor-twin:thermal:dropout->['rtd']",
+     "pump-motor-twin:thermal:occlusion->['rtd']",
+     "pump-motor-twin:thermal:stuck->['rtd']"
+    ]
+   }
+  },
+  "ar-glasses-twin": {
+   "H1": {
+    "coverage": 0.9186,
+    "ticks": 15952,
+    "scenarios": 31,
+    "ci95_bootstrap": [
+     0.8998,
+     0.9364
+    ],
+    "ci95_wilson_ticks": [
+     0.9143,
+     0.9228
+    ],
+    "pass": true
+   },
+   "H2": {
+    "median_err_shown": 0.0103,
+    "median_err_sensor": 0.1026,
+    "median_err_hold_last": 0.0357,
+    "units": "fraction of the quantity's normal range (5-95 percentile span in training)",
+    "difference_sensor_minus_shown": 0.0923,
+    "ci95_bootstrap": [
+     0.0436,
+     0.1582
+    ],
+    "scenarios": 33,
+    "pass": true
+   },
+   "H3a": {
+    "detected": 18,
+    "scenarios": 18,
+    "rate": 1.0,
+    "ci95_wilson": [
+     0.8241,
+     1.0
+    ],
+    "median_delay_s": 0.75,
+    "limit_s": 5.0,
+    "pass": true
+   },
+   "H3b": {
+    "detected": 15,
+    "scenarios": 15,
+    "rate": 1.0,
+    "ci95_wilson": [
+     0.7961,
+     1.0
+    ],
+    "median_delay_s": 5.0,
+    "limit_s": 60.0,
+    "pass": true
+   },
+   "H4": {
+    "alarms": 0,
+    "hours": 1.01,
+    "per_hour": 0.0,
+    "ci95_poisson": [
+     0.0,
+     3.658
+    ],
+    "pass": true
+   },
+   "H5": {
+    "provenance_violations": 0,
+    "observed_from_failed_sensor": 0,
+    "pass": true
+   },
+   "collateral": {
+    "scenarios_with_another_sensor_failed": 2,
+    "of": 33,
+    "examples": [
+     "ar-glasses-twin:imu:noise->['cam']",
+     "ar-glasses-twin:mics:noise->['cam']"
+    ]
+   }
+  }
+ },
+ "by_fault": [
+  {
+   "device": "ar-glasses-twin",
+   "sensor": "cam",
+   "fault": "dropout",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "coverage": 0.898,
+   "median_err_shown": 0.0218,
+   "median_err_sensor": 0.0218,
+   "other_failed": []
+  },
+  {
+   "device": "ar-glasses-twin",
+   "sensor": "cam",
+   "fault": "noise",
+   "hard": false,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    36.5,
+    1.75,
+    2.5
+   ],
+   "coverage": 0.924,
+   "median_err_shown": 0.0222,
+   "median_err_sensor": 0.472,
+   "other_failed": []
+  },
+  {
+   "device": "ar-glasses-twin",
+   "sensor": "cam",
+   "fault": "occlusion",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "coverage": 0.899,
+   "median_err_shown": 0.132,
+   "median_err_sensor": 0.1329,
+   "other_failed": []
+  },
+  {
+   "device": "ar-glasses-twin",
+   "sensor": "cam",
+   "fault": "stuck",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "coverage": 0.905,
+   "median_err_shown": 0.0205,
+   "median_err_sensor": 0.0758,
+   "other_failed": []
+  },
+  {
+   "device": "ar-glasses-twin",
+   "sensor": "imu",
+   "fault": "drift",
+   "hard": false,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    18.25,
+    18.75,
+    16.75
+   ],
+   "coverage": 0.956,
+   "median_err_shown": 0.0064,
+   "median_err_sensor": 0.0,
+   "other_failed": []
+  },
+  {
+   "device": "ar-glasses-twin",
+   "sensor": "imu",
+   "fault": "dropout",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "coverage": 0.94,
+   "median_err_shown": 0.0109,
+   "median_err_sensor": 0.0109,
+   "other_failed": []
+  },
+  {
+   "device": "ar-glasses-twin",
+   "sensor": "imu",
+   "fault": "noise",
+   "hard": false,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    11.0,
+    5.0,
+    2.75
+   ],
+   "coverage": 0.94,
+   "median_err_shown": 0.0052,
+   "median_err_sensor": 0.0261,
+   "other_failed": [
+    "cam"
+   ]
+  },
+  {
+   "device": "ar-glasses-twin",
+   "sensor": "imu",
+   "fault": "stuck",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    2.5,
+    1.25,
+    2.5
+   ],
+   "coverage": 0.946,
+   "median_err_shown": 0.0048,
+   "median_err_sensor": 0.1405,
+   "other_failed": []
+  },
+  {
+   "device": "ar-glasses-twin",
+   "sensor": "mics",
+   "fault": "dropout",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "coverage": 0.925,
+   "median_err_shown": 0.0013,
+   "median_err_sensor": 0.0013,
+   "other_failed": []
+  },
+  {
+   "device": "ar-glasses-twin",
+   "sensor": "mics",
+   "fault": "noise",
+   "hard": false,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    29.25,
+    10.5,
+    1.75
+   ],
+   "coverage": 0.906,
+   "median_err_shown": 0.0086,
+   "median_err_sensor": 0.2857,
+   "other_failed": [
+    "cam"
+   ]
+  },
+  {
+   "device": "ar-glasses-twin",
+   "sensor": "mics",
+   "fault": "occlusion",
+   "hard": false,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    2.0,
+    2.0,
+    1.75
+   ],
+   "coverage": 0.916,
+   "median_err_shown": 0.0045,
+   "median_err_sensor": 0.4085,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "acc_de",
+   "fault": "dropout",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage": 0.882,
+   "median_err_shown": 0.0001,
+   "median_err_sensor": 0.0001,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "acc_de",
+   "fault": "loose_mount",
+   "hard": false,
+   "runs": 3,
+   "detected": 1,
+   "delay_s": [
+    31.75,
+    null,
+    null
+   ],
+   "coverage": null,
+   "median_err_shown": 0.0006,
+   "median_err_sensor": 0.0006,
+   "other_failed": [
+    "acc_pump"
+   ]
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "acc_de",
+   "fault": "noise",
+   "hard": false,
+   "runs": 3,
+   "detected": 1,
+   "delay_s": [
+    35.5,
+    null,
+    null
+   ],
+   "coverage": null,
+   "median_err_shown": 0.0054,
+   "median_err_sensor": 0.0054,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "acc_de",
+   "fault": "saturation",
+   "hard": false,
+   "runs": 3,
+   "detected": 0,
+   "delay_s": [
+    null,
+    null,
+    null
+   ],
+   "coverage": null,
+   "median_err_shown": 0.0008,
+   "median_err_sensor": 0.0008,
+   "other_failed": [
+    "acc_pump"
+   ]
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "acc_de",
+   "fault": "stuck",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    2.5,
+    2.5,
+    2.5
+   ],
+   "coverage": 0.971,
+   "median_err_shown": 0.0003,
+   "median_err_sensor": 0.0008,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "acc_pump",
+   "fault": "dropout",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage": 0.88,
+   "median_err_shown": 0.0001,
+   "median_err_sensor": 0.0001,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "acc_pump",
+   "fault": "loose_mount",
+   "hard": false,
+   "runs": 3,
+   "detected": 2,
+   "delay_s": [
+    31.0,
+    null,
+    16.0
+   ],
+   "coverage": null,
+   "median_err_shown": 0.2068,
+   "median_err_sensor": 0.2068,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "acc_pump",
+   "fault": "noise",
+   "hard": false,
+   "runs": 3,
+   "detected": 0,
+   "delay_s": [
+    null,
+    null,
+    null
+   ],
+   "coverage": null,
+   "median_err_shown": 0.003,
+   "median_err_sensor": 0.003,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "current",
+   "fault": "dropout",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage": 0.911,
+   "median_err_shown": 0.0004,
+   "median_err_sensor": 0.0004,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "current",
+   "fault": "gain_drift",
+   "hard": false,
+   "runs": 3,
+   "detected": 0,
+   "delay_s": [
+    null,
+    null,
+    null
+   ],
+   "coverage": null,
+   "median_err_shown": 0.6598,
+   "median_err_sensor": 0.6598,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "mic",
+   "fault": "dropout",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage": 0.974,
+   "median_err_shown": 0.0019,
+   "median_err_sensor": 0.0019,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "mic",
+   "fault": "noise",
+   "hard": false,
+   "runs": 3,
+   "detected": 2,
+   "delay_s": [
+    null,
+    6.75,
+    14.5
+   ],
+   "coverage": 0.988,
+   "median_err_shown": 0.2283,
+   "median_err_sensor": 0.2298,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "mic",
+   "fault": "saturation",
+   "hard": false,
+   "runs": 3,
+   "detected": 1,
+   "delay_s": [
+    null,
+    2.0,
+    null
+   ],
+   "coverage": 0.97,
+   "median_err_shown": 0.4286,
+   "median_err_sensor": 0.4286,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "rtd",
+   "fault": "drift",
+   "hard": false,
+   "runs": 3,
+   "detected": 2,
+   "delay_s": [
+    20.75,
+    null,
+    8.5
+   ],
+   "coverage": null,
+   "median_err_shown": 0.4569,
+   "median_err_sensor": 0.4569,
+   "other_failed": [
+    "thermal"
+   ]
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "rtd",
+   "fault": "dropout",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    2.25,
+    2.25,
+    2.25
+   ],
+   "coverage": 0.589,
+   "median_err_shown": 0.0016,
+   "median_err_sensor": 0.0016,
+   "other_failed": [
+    "thermal"
+   ]
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "rtd",
+   "fault": "stuck",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    2.25,
+    2.25,
+    2.25
+   ],
+   "coverage": 0.589,
+   "median_err_shown": 0.0095,
+   "median_err_sensor": 0.0803,
+   "other_failed": [
+    "thermal"
+   ]
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "tacho",
+   "fault": "dropout",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    0.75,
+    0.75,
+    0.75
+   ],
+   "coverage": 0.925,
+   "median_err_shown": 0.0001,
+   "median_err_sensor": 0.0001,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "tacho",
+   "fault": "intermittent",
+   "hard": false,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    1.25,
+    4.5,
+    3.0
+   ],
+   "coverage": 0.94,
+   "median_err_shown": 0.0001,
+   "median_err_sensor": 0.0001,
+   "other_failed": []
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "thermal",
+   "fault": "dropout",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage": 0.476,
+   "median_err_shown": 0.0006,
+   "median_err_sensor": 0.0006,
+   "other_failed": [
+    "rtd"
+   ]
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "thermal",
+   "fault": "occlusion",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "coverage": 0.652,
+   "median_err_shown": 0.0235,
+   "median_err_sensor": 2.1986,
+   "other_failed": [
+    "rtd"
+   ]
+  },
+  {
+   "device": "pump-motor-twin",
+   "sensor": "thermal",
+   "fault": "stuck",
+   "hard": true,
+   "runs": 3,
+   "detected": 3,
+   "delay_s": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "coverage": 0.479,
+   "median_err_shown": 0.0154,
+   "median_err_sensor": 0.0784,
+   "other_failed": [
+    "rtd"
+   ]
+  }
+ ]
+}

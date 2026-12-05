@@ -1,0 +1,11 @@
+.git
+.venv
+**/__pycache__
+**/node_modules
+web/dist
+data/
+artifacts/skab-pump/bundle.pkl
+artifacts/phone-live/
+.pytest_cache
+.ruff_cache
+.mypy_cache

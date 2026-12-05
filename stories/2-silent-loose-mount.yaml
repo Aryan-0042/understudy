@@ -1,0 +1,53 @@
+id: silent-loose-mount
+title: A fault that sends no error
+device: pump-motor-twin
+summary: >
+  The motor accelerometer's mount works loose. Data keeps flowing and nothing reports an error, but the numbers are
+  wrong. The engine catches it because the other sensors disagree, and switches to inferring vibration.
+capabilities: [1, 2, 6]
+seed: 12
+chapters:
+  - at: 0
+    title: Everything looks fine
+    text: >
+      Motor vibration is measured by the drive-end accelerometer. The engine also predicts it from the other six
+      sensors in the background, as a cross-check.
+    focus: vib.vel_rms
+    view: engine
+    expect: {provenance: {vib.vel_rms: OBSERVED}}
+  - at: 8
+    title: The mount works loose
+    text: >
+      A loose mount damps and distorts the signal. Packets still arrive on time, so a simple "is it connected?" check
+      would pass.
+    do: [{inject: {sensor: acc_de, kind: loose_mount}}]
+    focus: vib.vel_rms
+    view: engine
+  - at: 12
+    title: Caught by disagreement
+    text: >
+      The reading no longer matches what the other sensors predict. A cumulative-sum test turns that persistent
+      disagreement into a FAILED verdict.
+    focus: vib.vel_rms
+    view: engine
+    expect: {state: {acc_de: FAILED}, provenance: {vib.vel_rms: AI_INFERRED}}
+  - at: 26
+    title: Vibration, inferred
+    text: >
+      Motor vibration is now inferred from the pump accelerometer, current, microphone and temperatures, with its
+      range. The wrong measured value is not shown as fact.
+    focus: vib.vel_rms
+    view: console
+    expect: {provenance: {vib.vel_rms: AI_INFERRED}}
+  - at: 34
+    title: Tightened
+    text: The mount is fixed. The sensor goes on probation before it is trusted again.
+    do: [{clear: acc_de}]
+    focus: vib.vel_rms
+    view: console
+  - at: 46
+    title: Back in service
+    text: The accelerometer agreed with the engine's inferred range and is Observed again.
+    focus: vib.vel_rms
+    view: console
+    expect: {state: {acc_de: HEALTHY}, readmitted: [acc_de]}

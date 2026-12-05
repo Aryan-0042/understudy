@@ -1,0 +1,43 @@
+id: camera-covered
+title: The camera is covered
+device: pump-motor-twin
+summary: >
+  The official example: a camera becomes unavailable. Someone blocks the thermal camera; the engine sees the image
+  lose all contrast, infers the hotspot temperature from the remaining sensors, and recovers when it is uncovered.
+capabilities: [1, 3, 4, 5, 6]
+seed: 13
+chapters:
+  - at: 0
+    title: Thermal camera watching the motor
+    text: The hotspot temperature comes from a 160×120 thermal camera, cross-checked against the bearing RTD.
+    focus: hotspot.temp
+    view: console
+    expect: {provenance: {hotspot.temp: OBSERVED}}
+  - at: 8
+    title: Lens blocked
+    text: >
+      A cloth covers the lens. Frames still arrive, but the image goes flat. The engine flags the view as BLOCKED.
+    do: [{inject: {sensor: thermal, kind: occlusion}}]
+    focus: hotspot.temp
+    view: console
+    expect: {state: {thermal: FAILED}, reason: {thermal: BLOCKED}}
+  - at: 15
+    title: Hotspot, inferred
+    text: >
+      No physics rule can stand in for a camera here, so the ML model estimates the hotspot from the six remaining
+      sensors and recent history. It is labelled AI-inferred, with its range.
+    focus: hotspot.temp
+    view: engine
+    expect: {provenance: {hotspot.temp: AI_INFERRED}, method: {hotspot.temp: "model:lightgbm-quantile"}}
+  - at: 27
+    title: Uncovered
+    text: The cloth is removed. The camera is on probation until its readings match the inferred range.
+    do: [{clear: thermal}]
+    focus: hotspot.temp
+    view: console
+  - at: 39
+    title: Seeing again
+    text: The camera is back to Observed, and the outage report records how well the inference held up.
+    focus: hotspot.temp
+    view: console
+    expect: {state: {thermal: HEALTHY}, readmitted: [thermal]}

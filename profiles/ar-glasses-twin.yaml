@@ -1,0 +1,57 @@
+# Device profile: AR-glasses twin (simulated wearer in a café, talking with a partner).
+profile: ar-glasses-twin/1
+device:
+  kind: ar-glasses
+  label: AR glasses on a wearer
+  provenance: SIMULATED
+  note: Datasheet-grounded twin (ICM-42688-P IMU, ICS-43434-class mics). Scene and voice are procedural.
+tick_hz: 4
+
+sensors:
+  - id: cam
+    label: Head camera
+    modality: camera
+    window_s: 1.0
+    timeout_s: 0.6
+    config: {hfov_deg: 90.0, face_template: avatar, flow_downsample: 1}
+    spec: "240x180 grayscale @ 15 fps, 90° HFOV"
+  - id: imu
+    label: IMU (gyro + accel)
+    modality: imu
+    rate_hz: 200
+    window_s: 2.0
+    timeout_s: 0.5
+    config: {gyro_range_dps: 2000}
+    spec: "TDK ICM-42688-P class: gyro 0.0028 °/s/√Hz, accel 70 µg/√Hz, 200 Hz"
+  - id: mics
+    label: Microphone array (5)
+    modality: mic_array
+    rate_hz: 16000
+    window_s: 1.0
+    timeout_s: 0.5
+    config: {temple_spacing_m: 0.14}
+    spec: "5 MEMS mics, ICS-43434 class, 16 kHz"
+
+# Each quantity is owned by one sensor; when it fails, the quantity is AI-inferred from the others.
+quantities:
+  - {id: head.turn_rate,  owner: imu,  feature: yaw_rate, unit: °/s,    label: Head turn rate (gyro)}
+  - {id: gait.cadence,    owner: imu,  feature: cadence,  unit: Hz,     label: Step cadence}
+  - {id: view.motion,     owner: cam,  feature: flow_yaw, unit: °/s,    label: View motion (camera)}
+  - {id: partner.visible, owner: cam,  feature: face,     unit: "",     label: Partner in view}
+  - {id: scene.light,     owner: cam,  feature: brightness, unit: DN,   label: Scene brightness}
+  - {id: speech.activity, owner: mics, feature: vad,      unit: "",     label: Someone speaking}
+  - {id: sound.level,     owner: mics, feature: level_db, unit: dB SPL, label: Sound level}
+
+physics:
+  - {quantity: head.turn_rate, rule: yaw_rate_from_optical_flow, needs: [cam]}
+  - {quantity: view.motion,    rule: optical_flow_from_gyro,     needs: [imu]}
+
+states: ["CONVERSATION", "QUIET", "WALKING"]
+
+faults:
+  cam:  [dropout, occlusion, stuck, noise]
+  imu:  [dropout, drift, stuck, noise]
+  mics: [dropout, occlusion, noise]
+
+ui:
+  template: glasses
