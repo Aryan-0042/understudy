@@ -19,6 +19,14 @@ One engine; each device is a profile file. Five devices are included:
 
 ![Console: the tachometer is cut; shaft speed is inferred from vibration, orange and hatched, with its interval](docs/img/console-tacho.png)
 
+## Preview in your browser
+
+**https://aryan-0042.github.io/understudy/** opens a **preview** (also the website link at the top of this repository): the real console replaying runs recorded from
+the real engine (the eight guided stories on the two twins), plus the How-it-works, Checklist and SKAB Readiness pages
+with the measured results. Nothing in the preview is computed live, and it says so on every page. Break, Repair, Ask
+the engine, tapes and the live phone or webcam need the engine itself: run it locally as below (one command).
+The recordings are made by `scripts/record_preview.py`; `.github/workflows/preview.yml` publishes them with GitHub Pages.
+
 ## Try it in 5 minutes
 
 **Windows:** nothing to install first, only an internet connection for the first run. If [uv](https://docs.astral.sh/uv/)

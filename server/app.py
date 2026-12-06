@@ -710,9 +710,23 @@ def create_link(request: Request) -> dict[str, Any]:
     code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(6))
     LINKS[code] = LiveLink(code)
     https_port = os.environ.get("UNDERSTUDY_HTTPS_PORT")
-    urls = [f"https://{ip}:{https_port}/#/phone/{code}" for ip in lan_addresses()] if https_port else []
-    return {"code": code, "phone_path": f"/#/phone/{code}", "urls": urls, "https": bool(https_port),
+    hosted = public_url()
+    if hosted:
+        urls = [f"{hosted}/#/phone/{code}"]
+    else:
+        urls = [f"https://{ip}:{https_port}/#/phone/{code}" for ip in lan_addresses()] if https_port else []
+    return {"code": code, "phone_path": f"/#/phone/{code}", "urls": urls, "https": bool(https_port or hosted),
+            "hosted": bool(hosted),
             "usb_url": f"http://localhost:{http_port(request)}/#/phone/{code}", "http_port": http_port(request)}
+
+
+def public_url() -> str:
+    """The public https address when the server is hosted behind a TLS proxy (UNDERSTUDY_PUBLIC_URL, or the host a
+    Hugging Face Space is served at); empty when it runs on this computer."""
+    url = os.environ.get("UNDERSTUDY_PUBLIC_URL", "").strip().rstrip("/")
+    if not url and os.environ.get("SPACE_HOST"):
+        url = "https://" + os.environ["SPACE_HOST"].strip().rstrip("/")
+    return url if url.startswith("https://") else ""
 
 
 def http_port(request: Request) -> int:

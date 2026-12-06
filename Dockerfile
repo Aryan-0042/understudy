@@ -32,5 +32,9 @@ RUN for d in pump-motor-twin ar-glasses-twin; do \
       [ -f artifacts/$d/bundle.pkl ] || uv run --no-dev python -W ignore -m understudy.train profiles/$d.yaml artifacts/$d; \
     done
 COPY --from=web /web/dist web/dist
+# Run as an ordinary user (uid 1000, as hosts such as Hugging Face Spaces expect); it writes only phone
+# calibrations (artifacts/) and live recordings (data/).
+RUN useradd -m -u 1000 user && mkdir -p data && chown -R user artifacts data
+USER user
 EXPOSE 8000
-CMD ["uv", "run", "--no-dev", "uvicorn", "server.app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["/app/.venv/bin/uvicorn", "server.app:app", "--host", "0.0.0.0", "--port", "8000"]

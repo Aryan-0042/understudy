@@ -261,3 +261,24 @@ def test_webcam_muted_mic_speech_inferred_from_lips(webcam):
     sp = next(e for e in late["estimates"] if e["quantity"] == "speech.activity")
     assert mics["state"] == "FAILED" and mics["reason"] == "STUCK"
     assert sp["provenance"] == "AI_INFERRED" and "face" in sp["inferred_from"]
+
+
+@pytest.mark.parametrize("env, expect", [
+    ({}, ""),
+    ({"SPACE_HOST": "someone-understudy.hf.space"}, "https://someone-understudy.hf.space"),
+    ({"UNDERSTUDY_PUBLIC_URL": "https://demo.example.org/", "SPACE_HOST": "x.hf.space"}, "https://demo.example.org"),
+    ({"UNDERSTUDY_PUBLIC_URL": "http://insecure.example.org"}, ""),
+])
+def test_hosted_pairing_link_uses_the_public_https_address(env, expect, monkeypatch):
+    """Behind a TLS proxy (a Hugging Face Space) the phone link is the public https address, not a LAN one."""
+    from fastapi.testclient import TestClient
+
+    from server.app import app
+    for k in ("SPACE_HOST", "UNDERSTUDY_PUBLIC_URL", "UNDERSTUDY_HTTPS_PORT"):
+        monkeypatch.delenv(k, raising=False)
+    for k, v in env.items():
+        monkeypatch.setenv(k, v)
+    with TestClient(app) as c:
+        r = c.post("/v1/live/links").json()
+    assert r["hosted"] is bool(expect)
+    assert r["urls"] == ([f"{expect}/#/phone/{r['code']}"] if expect else [])
