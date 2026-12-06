@@ -721,11 +721,9 @@ def create_link(request: Request) -> dict[str, Any]:
 
 
 def public_url() -> str:
-    """The public https address when the server is hosted behind a TLS proxy (UNDERSTUDY_PUBLIC_URL, or the host a
-    Hugging Face Space is served at); empty when it runs on this computer."""
+    """The public https address when the server is hosted behind a TLS proxy (UNDERSTUDY_PUBLIC_URL); empty when it
+    runs on this computer."""
     url = os.environ.get("UNDERSTUDY_PUBLIC_URL", "").strip().rstrip("/")
-    if not url and os.environ.get("SPACE_HOST"):
-        url = "https://" + os.environ["SPACE_HOST"].strip().rstrip("/")
     return url if url.startswith("https://") else ""
 
 
