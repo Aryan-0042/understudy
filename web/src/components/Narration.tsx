@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { PREVIEW } from '../preview'
 import type { StoryState } from '../types'
 
 interface Props {
@@ -42,16 +43,21 @@ export function Narration({ story, follow, onFollow, onNext, onAuto, onEnd, onRe
   else if (last) status = `chapter ${story.index + 1} / ${story.count} · last chapter`
   else status = `chapter ${story.index + 1} / ${story.count} · ${auto ? 'next' : 'Next'} in\u00a0${wait.toFixed(0)}\u00a0s`
 
+  // The preview replays a recording, which moves on by itself: no Next button, no auto-advance switch.
+  if (PREVIEW && !story.done) status += ' · recorded run, plays by itself'
+
   return (
     <aside className={`narr ${leaving ? 'leaving' : ''}`} aria-live="polite" aria-label="Story narration">
       <div className="narr-in">
         <div className="narr-meta">
           <span className="eyebrow">Story · {story.title}</span>
           <span className="mono faint" style={{ fontSize: 12 }}>{status}</span>
-          <label className="check small" title="Move on by itself instead of stopping after each chapter">
-            <input type="checkbox" checked={auto} onChange={(e) => onAuto(e.target.checked)} />
-            Auto-advance
-          </label>
+          {!PREVIEW && (
+            <label className="check small" title="Move on by itself instead of stopping after each chapter">
+              <input type="checkbox" checked={auto} onChange={(e) => onAuto(e.target.checked)} />
+              Auto-advance
+            </label>
+          )}
           <label className="check small" title="Open the page each chapter talks about">
             <input type="checkbox" checked={follow} onChange={(e) => onFollow(e.target.checked)} />
             Follow the story
@@ -62,7 +68,7 @@ export function Narration({ story, follow, onFollow, onNext, onAuto, onEnd, onRe
           <p>{ch ? ch.text : ''}</p>
         </div>
         <div className="narr-acts">
-          {!last && !story.done && (
+          {!PREVIEW && !last && !story.done && (
             <button className={`btn ${story.ready ? 'solid pulse' : ''}`} onClick={onNext} disabled={!story.ready}
               title={story.ready ? 'Next chapter (→ key)' : 'The engine needs a few more seconds to do what the next chapter describes'}>
               Next chapter →
