@@ -162,7 +162,13 @@ export default function App() {
   const firstQ = profile?.quantities[0]?.id ?? ''
   const replay = tick?.replay
   const live = route.page === 'console' || route.page === 'engine'
-  const navDevice = route.page === 'readiness' ? route.device : device ?? session?.device ?? null
+  const navDevice = route.page === 'readiness' ? route.device : device
+  const onDevice = route.page === 'console' || route.page === 'engine' || route.page === 'readiness'
+  // Session tools and the story bar belong to the device on screen, never to a session left running elsewhere.
+  const here = live && !!session && session.device === navDevice && !showPair
+  useEffect(() => {
+    document.documentElement.dataset.devbar = onDevice ? '1' : ''
+  }, [onDevice])
 
   if (route.page === 'phone') return <PhonePage code={route.code} face={route.face} />
 
@@ -176,62 +182,69 @@ export default function App() {
         <div className="preview-toast" role="status">{blocked} is not in this preview: it needs the engine running.{' '}
           <a href={repoUrl()}>Run it on your computer</a> to try it.</div>
       )}
+      {/* Row 1, the same on every page: the site's three places. */}
       <header className="bar">
         <Wordmark onClick={() => go('/')} />
-        <nav aria-label="Views">
-          {navDevice && <>
-            <select className="devsel" aria-label="Device" title="Switch device" value={navDevice}
-              onChange={(e) => { setPairOpen(false); go(`/d/${e.target.value}`) }}>
-              {(devs.length ? devs : [{ id: navDevice, title: navDevice }]).map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
-            </select>
-            <button aria-current={route.page === 'console' && !showPair ? 'page' : undefined} onClick={() => { setPairOpen(false); go(`/d/${navDevice}`) }}>Console</button>
-            <button aria-current={route.page === 'engine' ? 'page' : undefined}
-              onClick={() => go(`/d/${navDevice}/engine/${route.page === 'engine' ? route.q : firstQ}`)}>Engine</button>
-            {isLive(navDevice) && (
-              <button aria-current={showPair ? 'page' : undefined} onClick={() => setPairOpen(true)}>Pairing</button>
-            )}
-            {navDevice === 'skab-pump' && (
-              <button aria-current={route.page === 'readiness' ? 'page' : undefined} onClick={() => go(`/d/${navDevice}/readiness`)}>Readiness</button>
-            )}
-          </>}
+        <nav aria-label="Site">
+          <button aria-current={route.page === 'gallery' || onDevice ? 'page' : undefined} onClick={() => go('/')}>Devices &amp; stories</button>
           <button aria-current={route.page === 'about' ? 'page' : undefined} onClick={() => go('/about')}>How it works</button>
           <button aria-current={route.page === 'checklist' ? 'page' : undefined} onClick={() => go('/checklist')}>Checklist</button>
         </nav>
-        <div className="meta">
-          {live && tick?.mode && <span className="badge" style={{ color: tick.mode === 'REPLAY' ? 'var(--obs)' : tick.mode === 'RECORDED' ? 'var(--ok)' : 'var(--rec)' }}>{tick.mode}</span>}
-          {live && replay && (
-            <span className="hide-sm" title="Replays re-run the recorded seed and actions; the audit chain must come out identical.">
-              {replay.matches === null
-                ? `step ${replay.step} / ${replay.of}`
-                : replay.matches ? '✓ audit chain identical to original' : '✗ audit chain differs from original'}
-            </span>
-          )}
-          {live && tick && <span className="tnum hide-sm hide-md">t {tick.t.toFixed(2)} s</span>}
-          {live && tick && <span className="hide-sm hide-md">audit {shortHash(tick.audit_head)}</span>}
-          {live && session && (
-            <span className="hide-sm" style={{ display: 'flex', gap: 6 }}>
-              <button className="btn" aria-pressed={askOpen} onClick={() => { if (PREVIEW) { try { previewBlocked('Ask the engine') } catch { /* toast shown */ } return } setAskOpen((o) => !o) }}
-                title="Ask a language model (local Ollama or Gemini) about this session; its answer is checked against the engine">Ask</button>
-              <details className="menu" ref={tapeMenu}>
-                <summary className="btn" title="Flight recorder: save this session, or replay a saved one exactly">Tape ▾</summary>
-                <div className="menu-list">
-                  <button className="btn" onClick={() => { tapeMenu.current?.removeAttribute('open'); void saveTape() }}>Save tape</button>
-                  <button className="btn" onClick={() => { tapeMenu.current?.removeAttribute('open'); fileIn.current?.click() }}>Load tape…</button>
-                </div>
-              </details>
-              <input ref={fileIn} type="file" accept="application/json,.json" hidden
-                onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadTape(f); e.target.value = '' }} />
-            </span>
-          )}
-          {live && session && (
-            <span title={conn}><span className="dot" style={{ background: conn === 'open' ? 'var(--ok)' : conn === 'connecting' ? 'var(--deg)' : 'var(--fail)' }} />
-              <span className="hide-sm hide-md">{conn === 'open' ? 'live' : conn}</span></span>
-          )}
-          <ThemeToggle />
-        </div>
+        <div className="meta"><ThemeToggle /></div>
       </header>
 
-      <div className={story && live && session?.session_id !== endedStory ? 'with-narr' : undefined}>
+      {/* Row 2, only inside a device: which device, its views, and the tools for its running session. */}
+      {onDevice && navDevice && (
+        <div className="devbar">
+          <button className="back" onClick={() => go('/')} title="Back to all devices and stories">←</button>
+          <select className="devsel" aria-label="Device" title="Switch device" value={navDevice}
+            onChange={(e) => { setPairOpen(false); go(`/d/${e.target.value}`) }}>
+            {(devs.length ? devs : [{ id: navDevice, title: navDevice }]).map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
+          </select>
+          <nav className="devtabs" aria-label="Device views">
+            {isLive(navDevice) && (
+              <button aria-current={showPair ? 'page' : undefined} onClick={() => { setPairOpen(true); go(`/d/${navDevice}`) }}>Pairing</button>
+            )}
+            <button aria-current={route.page === 'console' && !showPair ? 'page' : undefined} onClick={() => { setPairOpen(false); go(`/d/${navDevice}`) }}>Console</button>
+            <button aria-current={route.page === 'engine' && !showPair ? 'page' : undefined}
+              onClick={() => { setPairOpen(false); go(`/d/${navDevice}/engine/${route.page === 'engine' ? route.q : firstQ}`) }}>Engine</button>
+            {navDevice === 'skab-pump' && (
+              <button aria-current={route.page === 'readiness' ? 'page' : undefined} onClick={() => go(`/d/${navDevice}/readiness`)}>Readiness</button>
+            )}
+          </nav>
+          {here && (
+            <div className="meta">
+              {tick?.mode && <span className="badge" style={{ color: tick.mode === 'REPLAY' ? 'var(--obs)' : tick.mode === 'RECORDED' ? 'var(--ok)' : 'var(--rec)' }}>{tick.mode}</span>}
+              {replay && (
+                <span className="hide-sm" title="Replays re-run the recorded seed and actions; the audit chain must come out identical.">
+                  {replay.matches === null
+                    ? `step ${replay.step} / ${replay.of}`
+                    : replay.matches ? '✓ audit chain identical to original' : '✗ audit chain differs from original'}
+                </span>
+              )}
+              {tick && <span className="tnum hide-sm hide-md">t {tick.t.toFixed(2)} s</span>}
+              {tick && <span className="hide-sm hide-md">audit {shortHash(tick.audit_head)}</span>}
+              <span title={conn}><span className="dot" style={{ background: conn === 'open' ? 'var(--ok)' : conn === 'connecting' ? 'var(--deg)' : 'var(--fail)' }} />
+                <span className="hide-sm hide-md">{conn === 'open' ? 'live' : conn}</span></span>
+              <span className="hide-sm" style={{ display: 'flex', gap: 6 }}>
+                <button className="btn" aria-pressed={askOpen} onClick={() => { if (PREVIEW) { try { previewBlocked('Ask the engine') } catch { /* toast shown */ } return } setAskOpen((o) => !o) }}
+                  title="Ask a language model (local Ollama or Gemini) about this session; its answer is checked against the engine">Ask</button>
+                <details className="menu" ref={tapeMenu}>
+                  <summary className="btn" title="Flight recorder: save this session, or replay a saved one exactly">Tape ▾</summary>
+                  <div className="menu-list">
+                    <button className="btn" onClick={() => { tapeMenu.current?.removeAttribute('open'); void saveTape() }}>Save tape</button>
+                    <button className="btn" onClick={() => { tapeMenu.current?.removeAttribute('open'); fileIn.current?.click() }}>Load tape…</button>
+                  </div>
+                </details>
+                <input ref={fileIn} type="file" accept="application/json,.json" hidden
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) void loadTape(f); e.target.value = '' }} />
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className={story && here && session?.session_id !== endedStory ? 'with-narr' : undefined}>
         {route.page === 'gallery' && (
           <Gallery onAbout={() => go('/about')} onOpen={(d) => { if (!isLive(d)) void begin({ device: d }); go(`/d/${d}`) }} onStory={(s) => playStory(s)}
             onReadiness={(d) => go(`/d/${d}/readiness`)}
@@ -273,10 +286,10 @@ export default function App() {
         {!live && <footer className="credit">Understudy · made by Aryan, Sharda University · SNH’26</footer>}
       </div>
 
-      {live && askOpen && session && !showPair && (
+      {here && askOpen && session && (
         <AskPanel sid={session.session_id} device={session.device} onClose={() => setAskOpen(false)} />
       )}
-      {live && story && session && session.session_id !== endedStory && (
+      {here && story && session && session.session_id !== endedStory && (
         <Narration story={story} follow={follow} onFollow={setFollow}
           onNext={() => { void api.storyNext(session.session_id).catch(() => {}) }}
           onAuto={(auto) => { void api.storyHold(session.session_id, !auto).catch(() => {}) }}

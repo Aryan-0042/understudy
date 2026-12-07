@@ -331,7 +331,8 @@ def readiness(device: str) -> Any:
         raise HTTPException(404, "Unknown device")
     f = Path(DEVICES[device]["bundle"]) / "readiness.json"
     if not f.exists():
-        raise HTTPException(404, "No readiness report for this device (run: uv run python -m understudy.onboard skab)")
+        raise HTTPException(404, "No readiness report for this device. Reports are made for recorded real-data devices "
+                                 "(skab-pump: uv run python -m understudy.onboard skab).")
     return ORJSONResponse(content=json.loads(f.read_text(encoding="utf-8")))
 
 

@@ -40,7 +40,7 @@ export function Narration({ story, follow, onFollow, onNext, onAuto, onEnd, onRe
   if (story.done) status = 'finished'
   else if (story.ready) status = `chapter ${story.index + 1} / ${story.count} · press Next`
   else if (last) status = `chapter ${story.index + 1} / ${story.count} · last chapter`
-  else status = `chapter ${story.index + 1} / ${story.count} · ${auto ? 'next' : 'Next'} in ${wait.toFixed(0)} s`
+  else status = `chapter ${story.index + 1} / ${story.count} · ${auto ? 'next' : 'Next'} in\u00a0${wait.toFixed(0)}\u00a0s`
 
   return (
     <aside className={`narr ${leaving ? 'leaving' : ''}`} aria-live="polite" aria-label="Story narration">

@@ -69,6 +69,21 @@ export function About({ onStory, onChecklist }: { onStory: () => void; onCheckli
   const [err, setErr] = useState<string | null>(null)
   useEffect(() => { api.evaluation().then(setEv).catch((e) => setErr(String(e))) }, [])
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  // The sidebar marks the chapter being read: the last one whose top has passed a line under the header.
+  const [active, setActive] = useState(SECTIONS[0][0])
+  useEffect(() => {
+    const f = () => {
+      let cur = SECTIONS[0][0]
+      for (const [id] of SECTIONS) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.3) cur = id
+      }
+      setActive(cur)
+    }
+    f()
+    window.addEventListener('scroll', f, { passive: true })
+    return () => window.removeEventListener('scroll', f)
+  }, [ev])
 
   return (
     <main className="gallery about">
@@ -77,11 +92,15 @@ export function About({ onStory, onChecklist }: { onStory: () => void; onCheckli
       <p className="lede about-lede">A plain-language explanation of what Understudy does and why it can be trusted.
         Words with a <span className="term demo">dotted underline</span> show a short definition when you point at them;
         all of them are in the <a href="#/about" onClick={(e) => { e.preventDefault(); jump('glossary') }}>glossary</a> at the end.</p>
+      <div className="about-layout">
       <nav className="about-toc" aria-label="On this page">
+        <div className="eyebrow">On this page</div>
         {SECTIONS.map(([id, t], i) => (
-          <a key={id} href="#/about" onClick={(e) => { e.preventDefault(); jump(id) }}><span className="mono">{String(i + 1).padStart(2, '0')}</span> {t}</a>
+          <a key={id} href="#/about" aria-current={active === id ? 'location' : undefined}
+            onClick={(e) => { e.preventDefault(); jump(id) }}><span className="mono">{String(i + 1).padStart(2, '0')}</span> {t}</a>
         ))}
       </nav>
+      <div className="about-body">
 
       {/* 01 ---------------------------------------------------------------------------------------- */}
       <section id="minute" className="about-sec">
@@ -302,6 +321,8 @@ export function About({ onStory, onChecklist }: { onStory: () => void; onCheckli
           </div>
         </div>
       </section>
+      </div>
+      </div>
     </main>
   )
 }

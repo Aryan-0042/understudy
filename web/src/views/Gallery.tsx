@@ -67,7 +67,11 @@ export function Gallery({ onOpen, onReadiness, onStory, onChecklist, onAbout }: 
             <h3>{d.title}</h3>
             <p>{ABOUT[d.id] ?? d.title}</p>
             <div className="foot">
-              <span className="faint mono" style={{ fontSize: 12 }}>{d.trained ? `${d.profile.sensors.length} sensors · model trained` : d.source === 'LIVE' ? `${d.profile.sensors.length} sensors · calibrate on first use` : 'not trained yet'}</span>
+              <span className="faint mono" style={{ fontSize: 12 }}
+                title={!d.trained && d.source === 'REAL DATA' ? 'uv run python scripts/get_skab.py && uv run python -W ignore -m understudy.onboard skab' : undefined}>
+                {d.trained ? `${d.profile.sensors.length} sensors · model trained`
+                  : d.source === 'LIVE' ? `${d.profile.sensors.length} sensors · calibrate on first use`
+                  : d.source === 'REAL DATA' ? 'optional · data not bundled (GPL-3.0) · see README to download' : 'not trained yet'}</span>
               <span style={{ display: 'flex', gap: 6 }}>
                 {d.readiness && <button className="btn" onClick={() => onReadiness(d.id)}>Readiness</button>}
                 <button className="btn solid" disabled={!d.trained && d.source !== 'LIVE'} onClick={() => onOpen(d.id)}>{d.id === 'webcam-live' ? 'Start webcam' : d.source === 'LIVE' ? 'Pair a phone' : 'Open console'}</button>
@@ -104,9 +108,9 @@ export function Gallery({ onOpen, onReadiness, onStory, onChecklist, onAbout }: 
                       return <span key={c} className="cap mono" title={`Required capability C${c}: ${name}`}>C{c}</span>
                     })}
                     <span className="faint mono" style={{ fontSize: 12 }}>{Math.round(s.duration_s)} s · {s.chapters} chapters</span>
+                    <button className="btn solid" onClick={() => onStory(s)}>Play</button>
                   </div>
                 </div>
-                <button className="btn solid" onClick={() => onStory(s)}>Play</button>
               </li>
             ))}
           </ol>
